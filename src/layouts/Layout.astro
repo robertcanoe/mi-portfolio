@@ -14,7 +14,7 @@ interface Props {
 const { description, title, noindex = false, ogImage = "/icons/favicon.svg" } = Astro.props
 const pageDescription =
   description?.trim() ||
-  "Portfolio personal de Roberto Cano Estevez: experiencia, proyectos y habilidades en desarrollo web."
+  "Portfolio de Roberto Cano Estévez, Ingeniero de Sistemas SCADA en Indra Group: experiencia, proyectos y habilidades en sistemas industriales y desarrollo web."
 const siteUrl = Astro.site ?? new URL(Astro.url.origin)
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl)
 const ogImageUrl = new URL(ogImage, siteUrl)
@@ -24,10 +24,14 @@ const robotsContent = noindex
 const schema = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Roberto Cano Estevez",
+  name: "Roberto Cano Estévez",
   url: siteUrl.toString(),
   description: pageDescription,
-  jobTitle: "Desarrollador web",
+  jobTitle: "Ingeniero de Sistemas SCADA",
+  worksFor: {
+    "@type": "Organization",
+    name: "Indra Group"
+  },
   sameAs: [
     "https://www.linkedin.com/in/robertocanoe/",
     "https://github.com/robertcanoe"
@@ -40,7 +44,7 @@ const schema = {
   <head>
 
     <meta charset="UTF-8" />
-    <meta name="author" content="Roberto Cano Estevez" />
+    <meta name="author" content="Roberto Cano Estévez" />
     <meta name="description" content={pageDescription} />
     <meta name="robots" content={robotsContent} />
     <meta name="viewport" content="width=device-width" />
@@ -48,12 +52,12 @@ const schema = {
     <link rel="canonical" href={canonicalUrl.toString()} />
 
     <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
-    <meta name="apple-mobile-web-app-title" content="Portfolio de Roberto Cano Estevez" />
+    <meta name="apple-mobile-web-app-title" content="Portfolio de Roberto Cano Estévez" />
     <link rel="manifest" href="/icons/site.webmanifest" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
-    <meta property="og:site_name" content="Portfolio de Roberto Cano Estevez" />
+    <meta property="og:site_name" content="Portfolio de Roberto Cano Estévez" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonicalUrl.toString()} />
