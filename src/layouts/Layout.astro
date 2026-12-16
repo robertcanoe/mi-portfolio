@@ -16,6 +16,25 @@ const pageDescription =
   description?.trim() ||
   "Portfolio de Roberto Cano Estévez, Ingeniero de Sistemas SCADA en Indra Group: experiencia, proyectos y habilidades en sistemas industriales y desarrollo web."
 const siteUrl = Astro.site ?? new URL(Astro.url.origin)
+// Script en línea del <head> (tema y clase `js`). Astro calcula solo los hashes de la CSP de sus
+// propios scripts, pero no de los `is:inline`: se añade aquí, calculado del mismo texto que se emite.
+const earlyScript = `(function () {
+  var root = document.documentElement;
+  var stored = null;
+  try {
+    stored = localStorage.getItem("theme");
+  } catch (e) {}
+  var dark =
+    stored === "dark" ||
+    (stored !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  root.classList.toggle("dark", dark);
+  root.classList.add("js");
+  setTimeout(function () {
+    if (!root.classList.contains("anim-ready")) root.classList.add("anim-skip");
+  }, 3000);
+})();`
+const earlyScriptDigest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(earlyScript))
+Astro.csp?.insertScriptHash(`sha256-${btoa(String.fromCharCode(...new Uint8Array(earlyScriptDigest)))}`)
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl)
 const ogImageUrl = new URL(ogImage, siteUrl)
 // Imagen social por defecto (public/og-image.png, 1200×630): ver scripts/og-image.html
@@ -59,23 +78,7 @@ const schema = {
     {/* Se ejecuta antes del primer pintado: aplica el tema (el guardado o, si no hay, el del sistema;
         solo se guarda cuando la persona lo cambia) y marca que hay JS para ocultar únicamente lo que
         se va a animar. Si las animaciones no arrancan en 3 s, se muestra el contenido tal cual. */}
-    <script is:inline>
-      (function () {
-        var root = document.documentElement;
-        var stored = null;
-        try {
-          stored = localStorage.getItem("theme");
-        } catch (e) {}
-        var dark =
-          stored === "dark" ||
-          (stored !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-        root.classList.toggle("dark", dark);
-        root.classList.add("js");
-        setTimeout(function () {
-          if (!root.classList.contains("anim-ready")) root.classList.add("anim-skip");
-        }, 3000);
-      })();
-    </script>
+    <script is:inline set:html={earlyScript} />
     <meta name="theme-color" content="#f9fafb" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#030712" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href={canonicalUrl.toString()} />
