@@ -2,7 +2,7 @@
 
 > Fecha de la auditoría: 16-12-2026 · Rama base auditada: `main` @ `294501e` (tras el PR #20).
 > Documento pensado para que otra persona o modelo (p. ej. Claude Sonnet) pueda ejecutar el plan sin repetir la investigación.
-> **Estado**: las mejoras de las secciones 5–7 están implementadas en ramas locales `audit/NN-…` (ver [§13](#13-estado-de-ejecución-y-resultados)). Las secciones 1–12 describen el estado y el plan **previos a la implementación** y se conservan tal cual para que se pueda repetir la auditoría.
+> **Estado**: las mejoras de las secciones 5–7 están implementadas y fusionadas en `main` con el PR #21 (ver [§13](#13-estado-de-ejecución-y-resultados)). Las secciones 1–12 describen el estado y el plan **previos a la implementación** y se conservan tal cual para que se pueda repetir la auditoría.
 > Todo lo marcado como **verificado** se ha comprobado ejecutando el código (build, navegador real con Playwright, axe-core, Lighthouse, Docker o peticiones a producción). Lo que no se ha podido comprobar se indica expresamente.
 
 ---
@@ -372,7 +372,7 @@ Generales para **todos** los PRs: build y `astro check` sin errores; 0 errores d
 3. **Retardos de animación del Hero** (P2-15): acortarlos mejora el LCP pero cambia el ritmo de la entrada.
 4. **Protección de `main`** (P2-12) exigiendo el *status* de Vercel.
 5. **Dominio del Museo**: confirmar que `museoetnologico.es` vuelve a resolver tras la propagación DNS y activar la renovación automática.
-6. **Merge y despliegue**: los PRs se entregan como ramas locales; nada se ha publicado ni fusionado.
+6. **Merge y despliegue**: los PRs se entregan como ramas locales; nada se ha publicado ni fusionado. *(Estado actual: fusionado en `main`; ver §13.5 y §13.7.)*
 
 ---
 
@@ -456,7 +456,7 @@ process.exitCode = n ? 1 : 0;
 ## 13. Estado de ejecución y resultados
 
 > Se completó en el PR-11 (16-12-2026). Las secciones 1–12 describen la auditoría y el plan **previos a la implementación**; esta sección recoge lo que realmente se hizo, las desviaciones y lo que no se ha podido comprobar.
-> Todas las ramas son **locales**: nada se ha publicado, fusionado ni desplegado. Cada rama parte de la anterior; la punta de la pila es `audit/11-docs`.
+> El trabajo se hizo en ramas locales apiladas `audit/NN-…` (cada una parte de la anterior) y se entregó como un único PR (#21, rama `claude/sharp-galileo-chy3mm`), fusionado en `main` el 16-12-2026 con un *merge commit* (`71cf0c4`). Resultado de la fusión: [§13.7](#137-fusión-y-verificación-en-producción).
 
 ### 13.1 Ramas, commits y validación
 
@@ -508,7 +508,7 @@ Código y configuración de toda la pila respecto a `main` (`294501e`), sin cont
 | `astro check` | 0 errores, 0 avisos, 3 *hints* | 0, 0, 0 |
 | axe-core | contraste, `label-content-name-mismatch`, `image-redundant-alt` | 0 violaciones |
 | Lighthouse local, sin compresión (rendimiento / accesibilidad / buenas prácticas / SEO) | móvil 95 / 95 / 100 / 100; escritorio 100 / 95 / 100 / 100 | móvil 97 / 100 / 100 / 100 (LCP 2,5 s, TBT 10 ms, CLS 0,005); escritorio 100 / 100 / 100 / 100 |
-| Cabeceras | solo `strict-transport-security` | `vercel.json` con 4 cabeceras y caché inmutable de `/_astro/*`, más CSP por `<meta>` (**pendiente de verificar en Vercel**) |
+| Cabeceras | solo `strict-transport-security` | `vercel.json` con 4 cabeceras y caché inmutable de `/_astro/*`, más CSP por `<meta>` (verificado en producción, §13.7) |
 | `og:image` | SVG (no admitido por las redes) | PNG 1200×630 (251 KB) con tamaño y `alt` |
 | Docker | no arrancaba | arranca y sirve en `http://localhost:4321` (verificado en Linux) |
 | Dependencias | `@astrojs/vercel`, `@astrojs/tailwind` y `framer-motion` | las tres eliminadas; `postcss` y `autoprefixer` como dependencias de desarrollo |
@@ -520,7 +520,7 @@ El LCP móvil sigue condicionado por el retardo de 1,5 s del párrafo del Hero (
 ### 13.4 No verificado y limitaciones
 
 - **Navegadores**: solo Chromium. No se han probado Firefox, Safari/WebKit ni móviles reales (animación del menú por scroll, `@supports`, `color-scheme`, GSAP).
-- **Vercel**: no se ha desplegado nada. Sin comprobar: que el proyecto sirva `dist/` como sitio estático, que aplique `vercel.json` (cabeceras y caché), la página 404 y los ajustes del proyecto (directorio de salida, versión de Node).
+- **Preview de Vercel de la rama**: está protegido por el inicio de sesión de Vercel y no se pudo abrir desde la sesión; se comprobó directamente la producción justo después de fusionar (§13.7). Los ajustes del proyecto de Vercel que no se ven desde fuera (directorio de salida, versión de Node) no se han revisado, aunque el build y el despliegue terminaron bien.
 - **Redes sociales**: no se han visto las vistas previas de LinkedIn, X o Facebook (hay que usar sus depuradores tras el despliegue).
 - **Docker Desktop** en Windows y macOS: en Linux funciona; allí el montaje del código puede necesitar sondeo de archivos para el *hot reload*.
 - **Lectores de pantalla** (NVDA, VoiceOver, TalkBack): solo se ha pasado axe-core, que no cubre todo.
@@ -536,15 +536,32 @@ El LCP móvil sigue condicionado por el retardo de 1,5 s del párrafo del Hero (
 - **Protección de `main`** (P2-12): no se activa por ahora. Es opcional (exigir el *status* de Vercel antes de fusionar).
 - **Fecha "Junio 2026"** del puesto actual: se mantiene. La fijó el propietario en el commit `24be4f8` (julio de 2026); no se ha podido comprobar que sea la fecha en que empezó con el título de Ingeniero.
 - **Retardos del Hero** (P2-15), **imagen duplicada** `public/roberto_optimizada.webp` y **optimización de imágenes de proyectos** (P2-11): sin cambios.
-- **Publicación**: se autoriza subir **solo** la rama `claude/sharp-galileo-chy3mm` (reúne todos los commits). Las ramas `audit/NN` quedan en local. Sin PR y sin fusión por ahora.
+- **Publicación**: el propietario autorizó subir la rama `claude/sharp-galileo-chy3mm`, abrir el PR #21 y fusionarlo en `main` (16-12-2026). Las ramas `audit/NN` quedaron solo en local.
 
 **Pendiente**
 
-1. **Antes de fusionar**, en el *preview* de Vercel de la rama (si el proyecto genera previews): `curl -I` a la página (cabeceras de `vercel.json`) y a `/_astro/…` (caché), `/no-existe` responde 404, la consola no muestra violaciones CSP, y revisar el sitio en Firefox, Safari y un móvil.
-2. **Opcionales**: P2-11 (imágenes), P3-1 (`ProjectCard.astro`), P3-3 (Tailwind 4), P3-4 (enlace "Saltar al contenido"), P3-7 (idiomas) y P3-9 (`engines.node`), y P3-11 (nuevo): incorporar `astro check` y un flujo de GitHub Actions con `pnpm build`, porque el repositorio no tiene linter ni pruebas automáticas (§9).
-3. **Riesgo aceptado**: los 3 avisos de `css-what` están en una herramienta de compilación y no tienen arreglo en la versión que fija `svgo`; Dependabot abrirá el PR cuando exista.
-4. **Dominio del Museo** (P3-10): comprobar que `museoetnologico.es` resuelve y activar la renovación automática.
+1. **Opcionales**: P2-11 (imágenes), P3-1 (`ProjectCard.astro`), P3-3 (Tailwind 4), P3-4 (enlace "Saltar al contenido"), P3-7 (idiomas) y P3-9 (`engines.node`), y P3-11 (nuevo): incorporar `astro check` y un flujo de GitHub Actions con `pnpm build`, porque el repositorio no tiene linter ni pruebas automáticas (§9).
+2. **Riesgo aceptado**: los 3 avisos de `css-what` están en una herramienta de compilación y no tienen arreglo en la versión que fija `svgo`; Dependabot abrirá el PR cuando exista.
+3. **Dominio del Museo** (P3-10): comprobar que `museoetnologico.es` resuelve y activar la renovación automática.
+4. **Limpieza de ramas**: la rama `claude/sharp-galileo-chy3mm`, ya fusionada, se puede borrar desde la página del PR (el entorno donde se hizo el trabajo no puede borrar ramas remotas).
 
-### 13.6 Cómo fusionar la pila
+### 13.6 Cómo se fusionó
 
-Cada rama contiene a la anterior. Con un único PR desde `claude/sharp-galileo-chy3mm` (o desde `audit/13-decisiones`, que apunta al mismo commit), usando *merge commit* o *rebase*, se conserva el historial: un commit por cambio lógico. Con PRs apilados (base = rama anterior), si se usa *squash* las ramas siguientes necesitan `git rebase --onto main <rama-anterior> <rama>`. Una vez fusionada, Dependabot debería pasar de 31 alertas abiertas a unas 3.
+Se abrió un único PR (#21) desde `claude/sharp-galileo-chy3mm` y se fusionó con *merge commit*, que conserva los 14 commits (uno por cambio lógico) y permite deshacerlo todo con `git revert -m 1 71cf0c4`. Con *squash* se habría perdido el historial por cambio.
+
+### 13.7 Fusión y verificación en producción
+
+El PR #21 (`claude/sharp-galileo-chy3mm` → `main`, 14 commits) se fusionó el 16-12-2026 con el *merge commit* `71cf0c4`. Antes de fusionar, el check de Vercel de la rama estaba en verde y GitHub marcaba el PR como limpio (`clean`). El *preview* de la rama está protegido por el inicio de sesión de Vercel, así que no se pudo abrir antes de fusionar; la comprobación se hizo en producción justo después del despliegue:
+
+| Comprobación en `robertcanoe.dev` | Resultado |
+|---|---|
+| Despliegue de Vercel del commit de fusión | correcto ("Deployment has completed", entorno Production) |
+| Cabeceras de `/` | `x-content-type-options: nosniff`, `referrer-policy: strict-origin-when-cross-origin`, `x-frame-options: DENY` y `permissions-policy: camera=(), microphone=(), geolocation=()`; `cache-control: public, max-age=0, must-revalidate` |
+| `/no-existe` | 404 con la página 404 y `noindex, nofollow` |
+| `/_astro/*.css` | `cache-control: public, max-age=31536000, immutable` |
+| Recursos | `og-image.png` (image/png), sitemap (`lastmod` 2026-12-16), `robots.txt`, manifest, iconos, favicon y CV: todos 200 |
+| Contenido | título, descripción, `og:image`, canonical y JSON-LD (`jobTitle`, `worksFor`) correctos; sin "Experiecia" ni "Programador de Sistemas"; escaneo de espacios: 0 coincidencias; meta CSP presente |
+| Navegador (Chromium) | CSP: 0 violaciones en 5 escenarios, y el control negativo bloquea un script inyectado y una imagen externa; axe: 0 violaciones; 0 errores de consola y 0 peticiones fallidas; menú correcto en ambos temas; sin JS 0/13 bloques invisibles; con movimiento reducido 0/13 |
+| Alertas de Dependabot | 3 abiertas (`css-what`); antes 31 |
+
+Sigue sin comprobarse lo indicado en §13.4 (Firefox, Safari, móviles reales, vistas previas en redes, Docker Desktop, lectores de pantalla). Los datos de Lighthouse siguen siendo los medidos en local.
