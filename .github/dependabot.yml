@@ -10,8 +10,13 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
-    # Un solo PR semanal con todas las actualizaciones juntas
     groups:
+      # Un solo PR semanal con todas las actualizaciones de versión juntas
       dependencias:
+        patterns:
+          - "*"
+      # Y un solo PR con todas las actualizaciones de seguridad juntas
+      seguridad:
+        applies-to: security-updates
         patterns:
           - "*"
