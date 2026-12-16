@@ -135,6 +135,7 @@ Identificadores usados en el resto del documento. "Verificado" = reproducido.
 - **C7** Tarjeta del proyecto Museo: dice "colecciones, eventos y visitas", pero la web del museo no tiene sección de eventos (secciones reales: inicio, sobre nosotros, galería, reseñas, contacto) y las etiquetas omiten Next.js (usa Next.js 15.5 + React 19 + Tailwind 4).
 - **C8** CV PDF desactualizado y con teléfono personal público (acción del propietario).
 - **C9** Nombre escrito "Estevez" (sin tilde) en metadatos, manifest y JSON-LD, mientras el contenido visible, el CV y la identidad de Git usan "Estévez".
+- **C10** *(hallazgo tardío, detectado en la revisión visual final; **presente hoy en producción**)* Espacios perdidos en "Sobre mí" (`AboutMe.astro`): el HTML publicado contiene `Gran Capitán</span>y he completado prácticas en<span …>Deuser…` y `industriales:<span …>SCADA…`, de modo que se lee "Gran Capitány he completado prácticas enDeuser…" y "industriales:SCADA". Causa verificada con un caso mínimo: el compilador de **Astro 7.5** elimina el espacio cuando va junto a un salto de línea al lado de una etiqueta en línea (`texto⏎<span>` pasa a `texto<span>`); **Astro 5.18 lo conserva** (no se probó Astro 6). La web pasó de Astro 5 a Astro 7 entre mayo y julio de 2026. Un escaneo del HTML generado (§12) no encuentra más casos: las demás coincidencias son iconos e insignias dentro de contenedores flex con `gap`.
 
 ### 4.2 Errores funcionales
 - **F1** Efecto del menú al hacer scroll inexistente en producción. Causa (verificada): Lightning CSS fusiona `animation` + `animation-timeline: scroll()` en `animation:.5s linear both blur scroll()`, que Chrome descarta por inválido (`animation-timeline` solo puede resetearse desde el shorthand). Resultado: menú transparente superpuesto al texto. En `astro dev` (sin minificar) sí funciona.
@@ -217,6 +218,7 @@ Formato: **Problema** · **Zona** · **Motivo** · **Solución** · **Beneficio*
 | P1-9 | Docker roto (F6) | `dockerfile`, `docker-compose.yml`, `.dockerignore`, `package.json` | El entorno documentado no arranca | `node:22-slim`, Corepack + `packageManager: "pnpm@10.28.0"`, `--frozen-lockfile`, `astro dev --host`, volúmenes coherentes | Entorno reproducible | Bajo (no afecta a producción) | 08 |
 | P1-10 | `og:image` en SVG (S1) | `Layout.astro`, `public/og-image.png` (nuevo) | Vistas previas al compartir en LinkedIn | PNG 1200×630 con nombre y puesto + metadatos de tamaño y `alt` | Vista previa profesional al compartir | Bajo | 09 |
 | P1-11 | CV desactualizado (C8) | `public/assets/docs/CV-RobertoCanoEstevez.pdf` | Contradice la web | **Acción del propietario**: regenerar desde Google Docs con el puesto actual y valorar quitar el teléfono | Coherencia | — | — |
+| P1-12 | Espacios perdidos en "Sobre mí" (C10) | `AboutMe.astro` | Astro 7 elimina el espacio junto a un salto de línea al lado de una etiqueta en línea; hoy se lee "Capitány he completado prácticas enDeuser…" | Espacio en la misma línea que la etiqueta o `{" "}`; paréntesis en lugar de rayas en la frase de sistemas industriales; aviso en el componente y en el README | Texto correcto en la sección que declara el puesto actual | Nulo | 12 |
 
 ### P2 — Recomendables
 
@@ -262,7 +264,7 @@ Formato: **Problema** · **Zona** · **Motivo** · **Solución** · **Beneficio*
 | `src/components/Header.astro` | 01 | Errata, `aria-label` |
 | `src/components/Hero.astro` | 01, 04, 07 | Subtítulo/badge/párrafo; contraste y `motion-safe`; ruta de la foto |
 | `src/components/Experience.astro` | 01, 04 | Puesto; contraste, `<p>` en fechas, márgenes móviles, `motion-safe` |
-| `src/components/AboutMe.astro` | 01, 04 | Texto; `alt=""` en logos |
+| `src/components/AboutMe.astro` | 01, 04, 12 | Texto; `alt=""` en logos; espacios del texto |
 | `src/components/Projects.astro` | 01, 04 | Tarjeta del Museo; `demo`/`repo`, contraste |
 | `src/layouts/Layout.astro` | 01, 02, 03, 06, 09 | Descripciones/JSON-LD; CSS del menú; script de `<head>`, sin ClientRouter; import de `global.css`; metadatos OG |
 | `src/pages/index.astro` | 01, 07 | Título/descripción; imports sin usar |
@@ -279,7 +281,7 @@ Formato: **Problema** · **Zona** · **Motivo** · **Solución** · **Beneficio*
 | `src/components/SectionContainer.astro`, `src/components/Footer.astro` | 07 | `class:list`, puntuación |
 | `dockerfile`, `docker-compose.yml`, `.dockerignore` | 08 | Entorno Docker |
 | `public/og-image.png` (nuevo), `public/icons/site.webmanifest` | 09 | Imagen social, iconos |
-| `README.md` (nuevo), este documento | 11 | Documentación y resultados |
+| `README.md` (nuevo), este documento | 11, 12 | Documentación y resultados |
 
 ---
 
@@ -301,6 +303,7 @@ Cada PR es una rama local pequeña y revisable. Se apilan en este orden (cada un
 | 09 | `audit/09-seo-social` | `og-image.png`, metadatos, iconos, manifest, "Estévez" | P1-10, P2-10 |
 | 10 | `audit/10-csp` | CSP con *hashes* de Astro | P2-9 |
 | 11 | `audit/11-docs` | README y resultados en este documento | P2-14 |
+| 12 | `audit/12-espacios-sobre-mi` | Espacios perdidos en "Sobre mí" (hallazgo tardío, C10): espacios explícitos, puntuación y aviso para editores; nota en el README y en este documento | P1-12 |
 
 Fuera del código (propietario): P1-11 (CV), P2-12 (protección de rama), P3-10 (dominio del Museo), decisiones del §11.
 
@@ -322,6 +325,8 @@ Fuera del código (propietario): P1-11 (CV), P2-12 (protección de rama), P3-10 
 
 ## 9. Pruebas que habrá que ejecutar
 
+> El repositorio **no tiene linter ni pruebas automáticas** (ni ESLint/Prettier, ni Vitest/Playwright, ni workflows de GitHub). Las comprobaciones de esta lista se hicieron con herramientas externas que **no se han añadido al proyecto** para no introducir dependencias; el único control automático es el *status* de build de Vercel.
+
 Requisitos: Node ≥ 22.23.4, pnpm 10 (`corepack enable`), navegador Chromium (Playwright). En cada PR:
 
 1. **Instalación reproducible**: `pnpm install --frozen-lockfile`.
@@ -334,6 +339,7 @@ Requisitos: Node ≥ 22.23.4, pnpm 10 (`corepack enable`), navegador Chromium (P
 8. **Lighthouse** (móvil y escritorio) contra el build: no empeorar ninguna categoría respecto a la línea base (§1).
 9. **Docker** (PR-08): `docker compose up --build` y `curl -I http://localhost:4321/` → 200.
 10. **Producción** (después de fusionar, propietario): revisar el *preview deployment* de Vercel de cada PR; tras el PR-05/10, `curl -I https://robertcanoe.dev/no-existe` → 404 y presencia de las cabeceras de seguridad.
+11. **Espacios** (tras el PR-12): `node scan-espacios.mjs dist/index.html` y `dist/404.html` sin coincidencias (script en el §12) y leer el texto renderizado de "Sobre mí" (`innerText`): ninguna palabra pegada a un enlace o a un énfasis.
 
 ---
 
@@ -354,6 +360,7 @@ Generales para **todos** los PRs: build y `astro check` sin errores; 0 errores d
 | 09 | `og:image` absoluta a un PNG 1200×630 que existe; `og:image:width/height/alt`; manifest con PNG 192/512; validación de metadatos sin errores. |
 | 10 | Navegación completa (tema, animaciones, enlaces) sin violaciones CSP en consola; `<meta http-equiv="content-security-policy">` presente. |
 | 11 | README fiel al estado final; este documento con la tabla de ejecución actualizada. |
+| 12 | El escaneo de espacios (§12) no devuelve coincidencias en `dist/index.html` ni en `dist/404.html`, y el texto renderizado de "Sobre mí" no tiene palabras pegadas a etiquetas. |
 
 ---
 
@@ -423,6 +430,26 @@ await b.close();
 
 Para contrastes sobre fondos con degradado, axe marca los nodos como "incompletos": muestrear el color real del fondo (captura de pantalla) y calcular la relación con la fórmula WCAG.
 
+Escaneo de espacios perdidos junto a etiquetas en línea (PR-12). Control negativo: sobre el HTML publicado antes del PR-12 devuelve 4 coincidencias (las del texto de "Sobre mí" y la insignia anterior del Hero); sobre el árbol corregido, 0.
+
+```js
+// Busca espacios perdidos junto a etiquetas en línea (Astro 7 los elimina si van con un salto de línea).
+// Uso: node scan-espacios.mjs dist/index.html
+import { readFileSync } from "node:fs";
+const INLINE = "a|span|strong|em|b|i|u|code|time|abbr|mark|small|sup|sub|svg|img|kbd|label|button|br";
+const html = readFileSync(process.argv[2], "utf8");
+const body = html.match(/<body[\s\S]*<\/body>/)[0].replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, "");
+const re = new RegExp(`([\\p{L}\\p{N}¿¡,.;:)])(<(?:${INLINE})\\b[^>]*>)|(</(?:${INLINE})>)([\\p{L}\\p{N}(¿¡])`, "gu");
+let n = 0;
+for (const m of body.matchAll(re)) {
+  const ctx = body.slice(Math.max(0, m.index - 35), m.index + m[0].length + 35).replace(/\s+/g, " ");
+  if (/<\/svg>|<\/span>Actual/.test(ctx)) continue; // iconos e insignias dentro de contenedores flex con gap
+  n++; console.log("·", ctx.slice(0, 150));
+}
+console.log(`${process.argv[2]}: ${n} coincidencias`);
+process.exitCode = n ? 1 : 0;
+```
+
 ---
 
 ## 13. Estado de ejecución y resultados
@@ -448,8 +475,9 @@ Validación en Chromium con Playwright (compilación de producción servida en l
 | 09 | `audit/09-seo-social` · `2923181` | 4 archivos (+98 −6); nuevos `public/og-image.png` y `scripts/og-image.html` | Las URL de iconos, manifest, `og:image` e imagen del JSON-LD devuelven 200 con el tipo correcto; manifest y JSON-LD válidos. **Vistas previas en redes sociales no verificadas.** |
 | 10 | `audit/10-csp` · `0f09e54` | 2 archivos (+35 −17) | 0 violaciones CSP (evento `securitypolicyviolation`) en claro, oscuro, móvil, movimiento reducido y 404, con scroll, hover, cambio de tema y recarga. Control negativo: se bloquean un script inline inyectado (`script-src-elem`) y una imagen externa (`img-src`). Cada script inline tiene su *hash* en la política. |
 | 11 | `audit/11-docs` · último commit de la rama | `README.md` (nuevo) y este documento | Árbol final: `pnpm install --frozen-lockfile` y `pnpm build` correctos; `astro check` 0/0/0; validación en navegador sin errores de consola ni peticiones fallidas; `pnpm audit` con 3 avisos moderados. |
+| 12 | `audit/12-espacios-sobre-mi` · último commit de la rama | `AboutMe.astro`, `README.md` y este documento | Build y `astro check` 0/0/0; validación en navegador idéntica (0 errores, 0 violaciones axe). El texto renderizado de "Sobre mí" se lee bien ("…trabajo como Ingeniero de Sistemas SCADA en Indra Group…", "…Gran Capitán y realicé prácticas en Deuser Indra Group…"). Escaneo de espacios: 0 coincidencias en `index.html` y `404.html`. |
 
-Total de la pila respecto a `main` (`294501e`): 30 archivos, +1139 −1562 líneas (la mayor parte de lo eliminado es `pnpm-lock.yaml`).
+Código y configuración de toda la pila respecto a `main` (`294501e`), sin contar `README.md` ni este documento: 29 archivos, +713 −1564 líneas; sin `pnpm-lock.yaml`, 28 archivos, +629 −407.
 
 ### 13.2 Desviaciones respecto al plan
 
@@ -460,7 +488,8 @@ Total de la pila respecto a `main` (`294501e`): 30 archivos, +1139 −1562 líne
 5. **PR-06**: los estilos globales **se quedan en `Layout.astro`** (`<style is:global>`) en vez de moverse a `global.css`, para que la salida sea idéntica y el cambio mínimo. `global.css` contiene solo las 3 directivas `@tailwind` (su contenido anterior era código muerto que rompía el build).
 6. **PR-07**: **no se ha eliminado** `public/roberto_optimizada.webp` (3 KB): podría estar enlazada desde fuera (perfiles, caches, CV). Decisión del propietario (§13.5).
 7. **PR-10**: `security.csp` no hashea los `<script is:inline>`, así que el script del `<head>` se guarda en una constante y su SHA-256 se registra con `Astro.csp.insertScriptHash` (Web Crypto). Se añadieron directivas explícitas (`default-src 'self'`, `img-src 'self'`, `font-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`). Al ser un sitio estático la CSP se entrega por `<meta>`, donde `frame-ancestors`, `report-uri` y `sandbox` no funcionan: por eso el anti-incrustación va en `X-Frame-Options` (`vercel.json`). El build muestra el aviso de Astro "Shiki … not compatible with CSP": es inocuo (el sitio no usa Markdown ni `<Code>`).
-8. **No implementado**: P2-11 (optimizar imágenes de proyectos con `astro:assets`, opcional), P2-15 (retardos del Hero: decisión de diseño) y los P3. P1-11 (CV) y P2-12 (protección de `main`) no se pueden hacer desde el código.
+8. **PR-12 (hallazgo tardío)**: la revisión visual de la captura final mostró que "Sobre mí" perdía espacios (C10). No lo habían detectado ni la auditoría inicial ni las comprobaciones automáticas (axe, Lighthouse y la CSP no miran los espacios) y **ya ocurre en producción**; se corrigió en un PR aparte y pequeño. La versión del PR-01 tenía además la frase de sistemas industriales con rayas que, sin el espacio, quedaba "industriales —SCADA, … S7 —, conectando"; se sustituyeron por paréntesis.
+9. **No implementado**: P2-11 (optimizar imágenes de proyectos con `astro:assets`, opcional), P2-15 (retardos del Hero: decisión de diseño) y los P3. P1-11 (CV) y P2-12 (protección de `main`) no se pueden hacer desde el código.
 
 ### 13.3 Antes y después
 
@@ -482,6 +511,7 @@ Total de la pila respecto a `main` (`294501e`): 30 archivos, +1139 −1562 líne
 | Docker | no arrancaba | arranca y sirve en `http://localhost:4321` (verificado en Linux) |
 | Dependencias | `@astrojs/vercel`, `@astrojs/tailwind` y `framer-motion` | las tres eliminadas; `postcss` y `autoprefixer` como dependencias de desarrollo |
 | Documentación | sin README | `README.md` verificado contra el estado real |
+| Texto de "Sobre mí" | 3 espacios perdidos en producción ("Gran Capitány he completado prácticas enDeuser…", "industriales:SCADA") | texto correcto; escaneo del HTML sin coincidencias |
 
 El LCP móvil sigue condicionado por el retardo de 1,5 s del párrafo del Hero (P2-15, pendiente).
 
@@ -494,6 +524,7 @@ El LCP móvil sigue condicionado por el retardo de 1,5 s del párrafo del Hero (
 - **Lectores de pantalla** (NVDA, VoiceOver, TalkBack): solo se ha pasado axe-core, que no cubre todo.
 - **Lighthouse**: medido con un servidor local sin compresión ni CDN; no equivale a producción.
 - **Fecha de inicio** del puesto ("Junio 2026"): se mantiene la que ya figuraba, no se puede comprobar desde el código.
+- **Revisión de contenido**: no se ha pasado un corrector ortográfico automático; el texto se revisó leyendo los componentes y el texto renderizado (también el de la página 404). El defecto de los espacios (C10) pasó desapercibido hasta la revisión visual final, así que conviene una última lectura del *preview* antes de fusionar.
 
 ### 13.5 Pendiente y acciones del propietario
 
@@ -502,10 +533,10 @@ El LCP móvil sigue condicionado por el retardo de 1,5 s del párrafo del Hero (
 3. **CV en PDF** (P1-11): regenerarlo con el puesto actual y valorar quitar el teléfono, porque el archivo es público.
 4. **Proteger `main`** (P2-12) exigiendo el *status* de Vercel.
 5. **Decisiones**: fecha de inicio del puesto, retardos del Hero (P2-15) y si se borra `public/roberto_optimizada.webp`.
-6. **Opcionales**: P2-11 (imágenes), P3-1 (`ProjectCard.astro`), P3-3 (Tailwind 4), P3-4 (enlace "Saltar al contenido"), P3-7 (idiomas) y P3-9 (`engines.node`).
+6. **Opcionales**: P2-11 (imágenes), P3-1 (`ProjectCard.astro`), P3-3 (Tailwind 4), P3-4 (enlace "Saltar al contenido"), P3-7 (idiomas) y P3-9 (`engines.node`), y P3-11 (nuevo): incorporar `astro check` y un flujo de GitHub Actions con `pnpm build`, porque el repositorio no tiene linter ni pruebas automáticas (§9).
 7. **Riesgo aceptado**: los 3 avisos de `css-what` están en una herramienta de compilación y no tienen arreglo en la versión que fija `svgo`; Dependabot abrirá el PR cuando exista.
 8. **Dominio del Museo** (P3-10): comprobar que `museoetnologico.es` resuelve y activar la renovación automática.
 
 ### 13.6 Cómo fusionar la pila
 
-Cada rama contiene a la anterior. Con un único PR desde `audit/11-docs`, usando *merge commit* o *rebase*, se conserva el historial de 12 commits, uno por cambio lógico. Con PRs apilados (base = rama anterior), si se usa *squash* las ramas siguientes necesitan `git rebase --onto main <rama-anterior> <rama>`. Una vez fusionada, Dependabot debería pasar de 31 alertas abiertas a unas 3.
+Cada rama contiene a la anterior. Con un único PR desde `audit/12-espacios-sobre-mi`, usando *merge commit* o *rebase*, se conserva el historial de 13 commits, uno por cambio lógico. Con PRs apilados (base = rama anterior), si se usa *squash* las ramas siguientes necesitan `git rebase --onto main <rama-anterior> <rama>`. Una vez fusionada, Dependabot debería pasar de 31 alertas abiertas a unas 3.

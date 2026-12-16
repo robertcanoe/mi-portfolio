@@ -59,6 +59,8 @@ scripts/og-image.html    plantilla de la imagen para redes sociales
 | Fecha de última modificación del sitemap | `src/pages/sitemap.xml.ts` (`lastmod`) |
 | CV | Sustituir `public/assets/docs/CV-RobertoCanoEstevez.pdf` (es público: revisa los datos personales que incluye) |
 
+> **Espacios en las plantillas**: Astro 7 elimina el espacio que va junto a un salto de línea al lado de una etiqueta en línea (`<span>`, `<a>`, `<strong>`…); Astro 5 lo conservaba. Si partes un párrafo en varias líneas, deja el espacio en la misma línea que la etiqueta o escribe `{" "}` (hay ejemplos en `AboutMe.astro`).
+
 Cuando cambie el puesto o el texto de la portada, conviene actualizar también la imagen social:
 
 ```bash

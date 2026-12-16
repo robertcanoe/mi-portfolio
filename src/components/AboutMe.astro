@@ -26,30 +26,33 @@ const SKILLS: Skill[] = [
   { name: "CSS", logo: "assets/logos/tech/css_old.svg" },
   { name: "C++", logo: "assets/logos/tech/c-plusplus.svg" },
 ];
+
+// Aviso para editar la plantilla: Astro 7 elimina el espacio que va junto a un salto de línea al
+// lado de una etiqueta en línea (Astro 5 lo conservaba). Si hace falta ese espacio, ponlo en la
+// misma línea que la etiqueta o escribe una expresión con un espacio entre comillas.
 ---
 
 <article class="flex flex-col items-start gap-4">
   <p class="text-gray-600 dark:text-gray-400">
     ¡Hola! Soy <span class="font-semibold text-blue-600 dark:text-blue-400"
       >Roberto Cano Estévez</span
-    >, de Córdoba. Actualmente trabajo como
+    >, de Córdoba. Actualmente trabajo como{" "}
     <span class="font-semibold text-blue-600 dark:text-blue-400"
       >Ingeniero de Sistemas SCADA en Indra Group</span
     >, donde integro y desarrollo soluciones SCADA web para entornos industriales.
     Finalicé el ciclo de <span class="underline"
       >Desarrollo de Aplicaciones Web (DAW) en IES Gran Capitán</span
-    >
-    y realicé prácticas en
+    >{" "}
+    y realicé prácticas en{" "}
     <span class="font-semibold text-blue-600 dark:text-blue-400"
       >Deuser Indra Group y Deuser a Minsait Business</span
     >, en proyectos centrados en software industrial y desarrollo de aplicaciones.
   </p>
 
   <p class="text-gray-600 dark:text-gray-400">
-    Trabajo con sistemas industriales —
-    <span class="font-semibold text-blue-600 dark:text-blue-400"
+    Trabajo con sistemas industriales (<span class="font-semibold text-blue-600 dark:text-blue-400"
       >SCADA, OPC UA, PLC y Siemens S7</span
-    > —, conectando necesidades de planta con soluciones de software mantenibles,
+    >), conectando necesidades de planta con soluciones de software mantenibles,
     y lo complemento con desarrollo <span class="underline">Full-Stack</span> con
     Astro, React y TypeScript y con el ecosistema .NET cuando el proyecto lo requiere.
   </p>
