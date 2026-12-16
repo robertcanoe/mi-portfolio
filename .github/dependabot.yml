@@ -1,11 +1,17 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
-# https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
-
 version: 2
 updates:
-  - package-ecosystem: "pnpm" # See documentation for possible values
-    directory: "/" # Location of package manifests
+  # pnpm se configura con el valor "npm" ("pnpm" no es válido y Dependabot ignoraba el archivo)
+  - package-ecosystem: "npm"
+    directory: "/"
     schedule:
       interval: "weekly"
+    # Sin saltos de versión mayor, que pueden romper la web.
+    # No afecta a las actualizaciones de seguridad.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    # Un solo PR semanal con todas las actualizaciones juntas
+    groups:
+      dependencias:
+        patterns:
+          - "*"
