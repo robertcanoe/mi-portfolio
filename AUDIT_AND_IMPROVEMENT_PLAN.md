@@ -304,6 +304,7 @@ Cada PR es una rama local pequeña y revisable. Se apilan en este orden (cada un
 | 10 | `audit/10-csp` | CSP con *hashes* de Astro | P2-9 |
 | 11 | `audit/11-docs` | README y resultados en este documento | P2-14 |
 | 12 | `audit/12-espacios-sobre-mi` | Espacios perdidos en "Sobre mí" (hallazgo tardío, C10): espacios explícitos, puntuación y aviso para editores; nota en el README y en este documento | P1-12 |
+| 13 | `audit/13-decisiones` | Decisiones del propietario registradas en §13.5 | — |
 
 Fuera del código (propietario): P1-11 (CV), P2-12 (protección de rama), P3-10 (dominio del Museo), decisiones del §11.
 
@@ -476,6 +477,7 @@ Validación en Chromium con Playwright (compilación de producción servida en l
 | 10 | `audit/10-csp` · `0f09e54` | 2 archivos (+35 −17) | 0 violaciones CSP (evento `securitypolicyviolation`) en claro, oscuro, móvil, movimiento reducido y 404, con scroll, hover, cambio de tema y recarga. Control negativo: se bloquean un script inline inyectado (`script-src-elem`) y una imagen externa (`img-src`). Cada script inline tiene su *hash* en la política. |
 | 11 | `audit/11-docs` · último commit de la rama | `README.md` (nuevo) y este documento | Árbol final: `pnpm install --frozen-lockfile` y `pnpm build` correctos; `astro check` 0/0/0; validación en navegador sin errores de consola ni peticiones fallidas; `pnpm audit` con 3 avisos moderados. |
 | 12 | `audit/12-espacios-sobre-mi` · último commit de la rama | `AboutMe.astro`, `README.md` y este documento | Build y `astro check` 0/0/0; validación en navegador idéntica (0 errores, 0 violaciones axe). El texto renderizado de "Sobre mí" se lee bien ("…trabajo como Ingeniero de Sistemas SCADA en Indra Group…", "…Gran Capitán y realicé prácticas en Deuser Indra Group…"). Escaneo de espacios: 0 coincidencias en `index.html` y `404.html`. |
+| 13 | `audit/13-decisiones` · último commit de la rama | este documento | Solo documentación: decisiones del propietario del 16-12-2026 (§13.5). |
 
 Código y configuración de toda la pila respecto a `main` (`294501e`), sin contar `README.md` ni este documento: 29 archivos, +713 −1564 líneas; sin `pnpm-lock.yaml`, 28 archivos, +629 −407.
 
@@ -526,17 +528,23 @@ El LCP móvil sigue condicionado por el retardo de 1,5 s del párrafo del Hero (
 - **Fecha de inicio** del puesto ("Junio 2026"): se mantiene la que ya figuraba, no se puede comprobar desde el código.
 - **Revisión de contenido**: no se ha pasado un corrector ortográfico automático; el texto se revisó leyendo los componentes y el texto renderizado (también el de la página 404). El defecto de los espacios (C10) pasó desapercibido hasta la revisión visual final, así que conviene una última lectura del *preview* antes de fusionar.
 
-### 13.5 Pendiente y acciones del propietario
+### 13.5 Pendiente y decisiones del propietario
 
-1. **Publicar**: autorizar el *push* de las ramas y abrir los PRs.
-2. **Antes de fusionar**, en el *preview* de Vercel de la rama: `curl -I` a la página (cabeceras de `vercel.json`) y a `/_astro/…` (caché), `/no-existe` responde 404, la consola no muestra violaciones CSP, y revisar el sitio en Firefox, Safari y un móvil.
-3. **CV en PDF** (P1-11): regenerarlo con el puesto actual y valorar quitar el teléfono, porque el archivo es público.
-4. **Proteger `main`** (P2-12) exigiendo el *status* de Vercel.
-5. **Decisiones**: fecha de inicio del puesto, retardos del Hero (P2-15) y si se borra `public/roberto_optimizada.webp`.
-6. **Opcionales**: P2-11 (imágenes), P3-1 (`ProjectCard.astro`), P3-3 (Tailwind 4), P3-4 (enlace "Saltar al contenido"), P3-7 (idiomas) y P3-9 (`engines.node`), y P3-11 (nuevo): incorporar `astro check` y un flujo de GitHub Actions con `pnpm build`, porque el repositorio no tiene linter ni pruebas automáticas (§9).
-7. **Riesgo aceptado**: los 3 avisos de `css-what` están en una herramienta de compilación y no tienen arreglo en la versión que fija `svgo`; Dependabot abrirá el PR cuando exista.
-8. **Dominio del Museo** (P3-10): comprobar que `museoetnologico.es` resuelve y activar la renovación automática.
+**Decidido por el propietario (16-12-2026)**
+
+- **CV en PDF** (P1-11): se deja como está. No se aplica.
+- **Protección de `main`** (P2-12): no se activa por ahora. Es opcional (exigir el *status* de Vercel antes de fusionar).
+- **Fecha "Junio 2026"** del puesto actual: se mantiene. La fijó el propietario en el commit `24be4f8` (julio de 2026); no se ha podido comprobar que sea la fecha en que empezó con el título de Ingeniero.
+- **Retardos del Hero** (P2-15), **imagen duplicada** `public/roberto_optimizada.webp` y **optimización de imágenes de proyectos** (P2-11): sin cambios.
+- **Publicación**: se autoriza subir **solo** la rama `claude/sharp-galileo-chy3mm` (reúne todos los commits). Las ramas `audit/NN` quedan en local. Sin PR y sin fusión por ahora.
+
+**Pendiente**
+
+1. **Antes de fusionar**, en el *preview* de Vercel de la rama (si el proyecto genera previews): `curl -I` a la página (cabeceras de `vercel.json`) y a `/_astro/…` (caché), `/no-existe` responde 404, la consola no muestra violaciones CSP, y revisar el sitio en Firefox, Safari y un móvil.
+2. **Opcionales**: P2-11 (imágenes), P3-1 (`ProjectCard.astro`), P3-3 (Tailwind 4), P3-4 (enlace "Saltar al contenido"), P3-7 (idiomas) y P3-9 (`engines.node`), y P3-11 (nuevo): incorporar `astro check` y un flujo de GitHub Actions con `pnpm build`, porque el repositorio no tiene linter ni pruebas automáticas (§9).
+3. **Riesgo aceptado**: los 3 avisos de `css-what` están en una herramienta de compilación y no tienen arreglo en la versión que fija `svgo`; Dependabot abrirá el PR cuando exista.
+4. **Dominio del Museo** (P3-10): comprobar que `museoetnologico.es` resuelve y activar la renovación automática.
 
 ### 13.6 Cómo fusionar la pila
 
-Cada rama contiene a la anterior. Con un único PR desde `audit/12-espacios-sobre-mi`, usando *merge commit* o *rebase*, se conserva el historial de 13 commits, uno por cambio lógico. Con PRs apilados (base = rama anterior), si se usa *squash* las ramas siguientes necesitan `git rebase --onto main <rama-anterior> <rama>`. Una vez fusionada, Dependabot debería pasar de 31 alertas abiertas a unas 3.
+Cada rama contiene a la anterior. Con un único PR desde `claude/sharp-galileo-chy3mm` (o desde `audit/13-decisiones`, que apunta al mismo commit), usando *merge commit* o *rebase*, se conserva el historial: un commit por cambio lógico. Con PRs apilados (base = rama anterior), si se usa *squash* las ramas siguientes necesitan `git rebase --onto main <rama-anterior> <rama>`. Una vez fusionada, Dependabot debería pasar de 31 alertas abiertas a unas 3.
