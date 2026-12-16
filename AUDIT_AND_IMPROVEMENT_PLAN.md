@@ -2,6 +2,7 @@
 
 > Fecha de la auditoría: 16-12-2026 · Rama base auditada: `main` @ `294501e` (tras el PR #20).
 > Documento pensado para que otra persona o modelo (p. ej. Claude Sonnet) pueda ejecutar el plan sin repetir la investigación.
+> **Estado**: las mejoras de las secciones 5–7 están implementadas en ramas locales `audit/NN-…` (ver [§13](#13-estado-de-ejecución-y-resultados)). Las secciones 1–12 describen el estado y el plan **previos a la implementación** y se conservan tal cual para que se pueda repetir la auditoría.
 > Todo lo marcado como **verificado** se ha comprobado ejecutando el código (build, navegador real con Playwright, axe-core, Lighthouse, Docker o peticiones a producción). Lo que no se ha podido comprobar se indica expresamente.
 
 ---
@@ -20,6 +21,7 @@
 10. [Criterios para considerar cada tarea terminada](#10-criterios-para-considerar-cada-tarea-terminada)
 11. [Decisiones pendientes del propietario](#11-decisiones-pendientes-del-propietario)
 12. [Anexo: comandos y script de validación](#12-anexo-comandos-y-script-de-validación)
+13. [Estado de ejecución y resultados](#13-estado-de-ejecución-y-resultados)
 
 ---
 
@@ -423,9 +425,87 @@ Para contrastes sobre fondos con degradado, axe marca los nodos como "incompleto
 
 ---
 
-## Estado de ejecución
+## 13. Estado de ejecución y resultados
 
-| PR | Estado | Resultado de validación |
+> Se completó en el PR-11 (16-12-2026). Las secciones 1–12 describen la auditoría y el plan **previos a la implementación**; esta sección recoge lo que realmente se hizo, las desviaciones y lo que no se ha podido comprobar.
+> Todas las ramas son **locales**: nada se ha publicado, fusionado ni desplegado. Cada rama parte de la anterior; la punta de la pila es `audit/11-docs`.
+
+### 13.1 Ramas, commits y validación
+
+Validación en Chromium con Playwright (compilación de producción servida en local) salvo que se indique otra cosa.
+
+| PR | Rama · commit | Cambios | Resultado de la validación |
+|---|---|---|---|
+| 00 | `audit/00-plan` · `83bd737` | este documento | — |
+| 01 | `audit/01-info-profesional` · `69b55fd` | 8 archivos (+37 −33) | Build OK. Título, descripción y JSON-LD con "Ingeniero de Sistemas SCADA" y `worksFor` Indra Group. El `grep` de textos obsoletos en `src/` (criterio del §10) no devuelve nada. Desaparece el aviso de axe `label-content-name-mismatch`. |
+| 02 | `audit/02-menu-scroll` · `4fea806` | 1 archivo (+53 −27) | En producción el menú tiene 1 animación activa; tras el scroll muestra la píldora (gris con borde en claro, translúcida con sombra en oscuro) también cuando el tema elegido difiere del del sistema. El bloque de reserva (`@supports not`) se simuló en ambos temas. |
+| 03 | `audit/03-animaciones-progresivas` · `c46ff32` | 6 archivos (+270 −210); nuevo `src/scripts/animations.ts` | El `<h1>` contiene "Roberto Cano Estévez" ya en el HTML y sin `<script>` dentro. Sin JS: 0/13 bloques invisibles (antes 13/13). Movimiento reducido: 0/13 (antes 7/13). Con JS normal: escritura h1 → subtítulo, 13/13 visibles tras el scroll, escala al pasar el ratón. Con JS lento (4,5 s) o GSAP bloqueado: a los 3 s se muestra todo, sin errores. El tema solo se guarda al pulsar el botón y persiste al recargar. |
+| 04 | `audit/04-accesibilidad-responsive` · `2b4c5b5` | 4 archivos (+68 −56) | axe: 0 violaciones en todos los escenarios. Contraste sobre el fondo real (muestreo de píxeles) de 104 textos a 375, 768 y 1280 px: mínimo 4,57 (claro) y 5,17 (oscuro), 0 fallos. Columna de experiencia en móvil: de 210 a 290 px, sin desbordamiento. BrewScada solo tiene "Código"; los demás, "Ver demo" y "Código". |
+| 05 | `audit/05-sitio-estatico` · `34d3672` | 6 archivos (+102 −1000) | `dist/` con `index.html`, `404.html` y `sitemap.xml`; sin función serverless. `pnpm preview`: `/` 200 y `/no-existe` 404. `pnpm audit`: de 32 a 7 avisos. `vercel.json` es JSON válido (**no verificado en Vercel**). |
+| 06 | `audit/06-tailwind-postcss` · `e127e6f` | 6 archivos (+44 −162) | La salida del build es **idéntica byte a byte** a la del PR-05. Instalación sin avisos de *peer dependencies*. `pnpm audit`: de 7 a 3. |
+| 07 | `audit/07-limpieza` · `e88f361` | 6 archivos (+4 −59) | La salida solo cambia en `index.html` y `404.html` (3 clases `undefined` y el texto del pie). `astro check`: 0 errores, 0 avisos, 0 *hints*. |
+| 08 | `audit/08-docker` · `4315c28` | 4 archivos (+19 −14) | Imagen construida (Node 22, pnpm 10.28.0 por Corepack). `docker run -p`: 200. `docker compose up`: 200, los cambios en `src/` se ven en caliente y `public/` se sirve. Imágenes de prueba eliminadas. **Docker Desktop (Windows/macOS) no verificado.** |
+| 09 | `audit/09-seo-social` · `2923181` | 4 archivos (+98 −6); nuevos `public/og-image.png` y `scripts/og-image.html` | Las URL de iconos, manifest, `og:image` e imagen del JSON-LD devuelven 200 con el tipo correcto; manifest y JSON-LD válidos. **Vistas previas en redes sociales no verificadas.** |
+| 10 | `audit/10-csp` · `0f09e54` | 2 archivos (+35 −17) | 0 violaciones CSP (evento `securitypolicyviolation`) en claro, oscuro, móvil, movimiento reducido y 404, con scroll, hover, cambio de tema y recarga. Control negativo: se bloquean un script inline inyectado (`script-src-elem`) y una imagen externa (`img-src`). Cada script inline tiene su *hash* en la política. |
+| 11 | `audit/11-docs` · último commit de la rama | `README.md` (nuevo) y este documento | Árbol final: `pnpm install --frozen-lockfile` y `pnpm build` correctos; `astro check` 0/0/0; validación en navegador sin errores de consola ni peticiones fallidas; `pnpm audit` con 3 avisos moderados. |
+
+Total de la pila respecto a `main` (`294501e`): 30 archivos, +1139 −1562 líneas (la mayor parte de lo eliminado es `pnpm-lock.yaml`).
+
+### 13.2 Desviaciones respecto al plan
+
+1. **PR-01**: "Estévez" (P2-10) se aplicó ya en el PR-01 (título, metadatos, JSON-LD y pie en el PR-07); el `site.webmanifest` se corrigió en el PR-09.
+2. **PR-02**: se añadió un bloque `@supports not (animation-timeline: scroll())` que deja la píldora fija en navegadores sin animaciones por scroll (con el CSS minificado original la declaración era inválida y el menú quedaba transparente). Solo se ha simulado en Chromium.
+3. **PR-03**: en lugar de `sr-only` más una copia `aria-hidden` (P1-3), el texto completo está en el HTML dentro de `.tw-typed` y el script solo lo divide en parte escrita y resto (`.tw-rest`); el cursor es un pseudoelemento CSS. El resultado accesible es el mismo (el `<h1>` siempre contiene el texto completo). La etiqueta fija del botón de tema es "Modo oscuro" (el plan decía "Tema oscuro"). Extras no planificados: el botón de tema se oculta sin JS (no funcionaría), una regla `@media print` que muestra los bloques y una guarda para no cargar GSAP en páginas sin elementos animados (la 404).
+4. **PR-04**: los grises pasan a `gray-600` y el azul de enlaces en oscuro a `blue-400`, no a `gray-500`/`blue-500` como decía el plan: el muestreo sobre el fondo real dio 4,42–4,50 con `gray-500` y 4,49 con `blue-500` en oscuro, justo por debajo de 4,5.
+5. **PR-06**: los estilos globales **se quedan en `Layout.astro`** (`<style is:global>`) en vez de moverse a `global.css`, para que la salida sea idéntica y el cambio mínimo. `global.css` contiene solo las 3 directivas `@tailwind` (su contenido anterior era código muerto que rompía el build).
+6. **PR-07**: **no se ha eliminado** `public/roberto_optimizada.webp` (3 KB): podría estar enlazada desde fuera (perfiles, caches, CV). Decisión del propietario (§13.5).
+7. **PR-10**: `security.csp` no hashea los `<script is:inline>`, así que el script del `<head>` se guarda en una constante y su SHA-256 se registra con `Astro.csp.insertScriptHash` (Web Crypto). Se añadieron directivas explícitas (`default-src 'self'`, `img-src 'self'`, `font-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`). Al ser un sitio estático la CSP se entrega por `<meta>`, donde `frame-ancestors`, `report-uri` y `sandbox` no funcionan: por eso el anti-incrustación va en `X-Frame-Options` (`vercel.json`). El build muestra el aviso de Astro "Shiki … not compatible with CSP": es inocuo (el sitio no usa Markdown ni `<Code>`).
+8. **No implementado**: P2-11 (optimizar imágenes de proyectos con `astro:assets`, opcional), P2-15 (retardos del Hero: decisión de diseño) y los P3. P1-11 (CV) y P2-12 (protección de `main`) no se pueden hacer desde el código.
+
+### 13.3 Antes y después
+
+| Aspecto | Antes (`294501e`) | Después (`audit/11-docs`) |
 |---|---|---|
-| 00 | Hecho | — |
-| 01–11 | Pendiente | Se completará en el PR-11 |
+| Puesto actual | "Programador de Sistemas SCADA", Hero "Desarrollador Full-Stack · Software OT", JSON-LD "Desarrollador web" | "Ingeniero de Sistemas SCADA" en Hero (subtítulo e insignia "Actualmente en Indra Group"), Experiencia, Sobre mí, título, descripciones y JSON-LD (`jobTitle`, `worksFor`) |
+| Menú del scroll en producción | transparente e ilegible sobre el contenido | píldora correcta en claro y oscuro |
+| Sin JavaScript | 13/13 bloques invisibles; `<h1>` vacío con un `<script>` dentro | 0/13 invisibles; `<h1>` con el nombre |
+| Movimiento reducido | 7/13 bloques invisibles | 0/13 |
+| URL inexistente | `302 → /` (soft-404) | 404 real con `noindex` |
+| Despliegue | función serverless por visita | HTML estático |
+| JS de cliente (medido con `gzip -9`) | 50,8 KB (`ClientRouter`, GSAP, ScrollTrigger) | 46,4 KB (GSAP y ScrollTrigger cargados bajo demanda) |
+| `pnpm audit` | 32 avisos (8 moderados, 24 altos) | 3 moderados (`css-what` vía `astro > svgo`, solo en compilación) |
+| `astro check` | 0 errores, 0 avisos, 3 *hints* | 0, 0, 0 |
+| axe-core | contraste, `label-content-name-mismatch`, `image-redundant-alt` | 0 violaciones |
+| Lighthouse local, sin compresión (rendimiento / accesibilidad / buenas prácticas / SEO) | móvil 95 / 95 / 100 / 100; escritorio 100 / 95 / 100 / 100 | móvil 97 / 100 / 100 / 100 (LCP 2,5 s, TBT 10 ms, CLS 0,005); escritorio 100 / 100 / 100 / 100 |
+| Cabeceras | solo `strict-transport-security` | `vercel.json` con 4 cabeceras y caché inmutable de `/_astro/*`, más CSP por `<meta>` (**pendiente de verificar en Vercel**) |
+| `og:image` | SVG (no admitido por las redes) | PNG 1200×630 (251 KB) con tamaño y `alt` |
+| Docker | no arrancaba | arranca y sirve en `http://localhost:4321` (verificado en Linux) |
+| Dependencias | `@astrojs/vercel`, `@astrojs/tailwind` y `framer-motion` | las tres eliminadas; `postcss` y `autoprefixer` como dependencias de desarrollo |
+| Documentación | sin README | `README.md` verificado contra el estado real |
+
+El LCP móvil sigue condicionado por el retardo de 1,5 s del párrafo del Hero (P2-15, pendiente).
+
+### 13.4 No verificado y limitaciones
+
+- **Navegadores**: solo Chromium. No se han probado Firefox, Safari/WebKit ni móviles reales (animación del menú por scroll, `@supports`, `color-scheme`, GSAP).
+- **Vercel**: no se ha desplegado nada. Sin comprobar: que el proyecto sirva `dist/` como sitio estático, que aplique `vercel.json` (cabeceras y caché), la página 404 y los ajustes del proyecto (directorio de salida, versión de Node).
+- **Redes sociales**: no se han visto las vistas previas de LinkedIn, X o Facebook (hay que usar sus depuradores tras el despliegue).
+- **Docker Desktop** en Windows y macOS: en Linux funciona; allí el montaje del código puede necesitar sondeo de archivos para el *hot reload*.
+- **Lectores de pantalla** (NVDA, VoiceOver, TalkBack): solo se ha pasado axe-core, que no cubre todo.
+- **Lighthouse**: medido con un servidor local sin compresión ni CDN; no equivale a producción.
+- **Fecha de inicio** del puesto ("Junio 2026"): se mantiene la que ya figuraba, no se puede comprobar desde el código.
+
+### 13.5 Pendiente y acciones del propietario
+
+1. **Publicar**: autorizar el *push* de las ramas y abrir los PRs.
+2. **Antes de fusionar**, en el *preview* de Vercel de la rama: `curl -I` a la página (cabeceras de `vercel.json`) y a `/_astro/…` (caché), `/no-existe` responde 404, la consola no muestra violaciones CSP, y revisar el sitio en Firefox, Safari y un móvil.
+3. **CV en PDF** (P1-11): regenerarlo con el puesto actual y valorar quitar el teléfono, porque el archivo es público.
+4. **Proteger `main`** (P2-12) exigiendo el *status* de Vercel.
+5. **Decisiones**: fecha de inicio del puesto, retardos del Hero (P2-15) y si se borra `public/roberto_optimizada.webp`.
+6. **Opcionales**: P2-11 (imágenes), P3-1 (`ProjectCard.astro`), P3-3 (Tailwind 4), P3-4 (enlace "Saltar al contenido"), P3-7 (idiomas) y P3-9 (`engines.node`).
+7. **Riesgo aceptado**: los 3 avisos de `css-what` están en una herramienta de compilación y no tienen arreglo en la versión que fija `svgo`; Dependabot abrirá el PR cuando exista.
+8. **Dominio del Museo** (P3-10): comprobar que `museoetnologico.es` resuelve y activar la renovación automática.
+
+### 13.6 Cómo fusionar la pila
+
+Cada rama contiene a la anterior. Con un único PR desde `audit/11-docs`, usando *merge commit* o *rebase*, se conserva el historial de 12 commits, uno por cambio lógico. Con PRs apilados (base = rama anterior), si se usa *squash* las ramas siguientes necesitan `git rebase --onto main <rama-anterior> <rama>`. Una vez fusionada, Dependabot debería pasar de 31 alertas abiertas a unas 3.
