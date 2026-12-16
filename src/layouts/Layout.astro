@@ -1,8 +1,8 @@
 ---
+import "../styles/global.css"
 import "@fontsource-variable/onest"
 import Header from "../components/Header.astro"
 import Footer from "../components/Footer.astro"
-import { ClientRouter } from "astro:transitions"
 
 interface Props {
   title: string
@@ -11,23 +11,54 @@ interface Props {
   ogImage?: string
 }
 
-const { description, title, noindex = false, ogImage = "/icons/favicon.svg" } = Astro.props
+const { description, title, noindex = false, ogImage = "/og-image.png" } = Astro.props
 const pageDescription =
   description?.trim() ||
-  "Portfolio personal de Roberto Cano Estevez: experiencia, proyectos y habilidades en desarrollo web."
+  "Portfolio de Roberto Cano Estévez, Ingeniero de Sistemas SCADA en Indra Group: experiencia, proyectos y habilidades en sistemas industriales y desarrollo web."
 const siteUrl = Astro.site ?? new URL(Astro.url.origin)
+// Script en línea del <head> (tema y clase `js`). Astro calcula solo los hashes de la CSP de sus
+// propios scripts, pero no de los `is:inline`: se añade aquí, calculado del mismo texto que se emite.
+const earlyScript = `(function () {
+  var root = document.documentElement;
+  var stored = null;
+  try {
+    stored = localStorage.getItem("theme");
+  } catch (e) {}
+  var dark =
+    stored === "dark" ||
+    (stored !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  root.classList.toggle("dark", dark);
+  root.classList.add("js");
+  setTimeout(function () {
+    if (!root.classList.contains("anim-ready")) root.classList.add("anim-skip");
+  }, 3000);
+})();`
+const earlyScriptDigest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(earlyScript))
+Astro.csp?.insertScriptHash(`sha256-${btoa(String.fromCharCode(...new Uint8Array(earlyScriptDigest)))}`)
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl)
 const ogImageUrl = new URL(ogImage, siteUrl)
+// Imagen social por defecto (public/og-image.png, 1200×630): ver scripts/og-image.html
+const ogImageAlt = "Roberto Cano Estévez, Ingeniero de Sistemas SCADA"
 const robotsContent = noindex
   ? "noindex, nofollow"
   : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
 const schema = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Roberto Cano Estevez",
+  name: "Roberto Cano Estévez",
   url: siteUrl.toString(),
   description: pageDescription,
-  jobTitle: "Desarrollador web",
+  image: new URL("/roberto_optimizada.webp", siteUrl).toString(),
+  jobTitle: "Ingeniero de Sistemas SCADA",
+  worksFor: {
+    "@type": "Organization",
+    name: "Indra Group"
+  },
+  alumniOf: {
+    "@type": "EducationalOrganization",
+    name: "IES Gran Capitán"
+  },
+  knowsAbout: ["SCADA", "OPC UA", "PLC", "Siemens S7", "React", "Astro", "TypeScript", ".NET"],
   sameAs: [
     "https://www.linkedin.com/in/robertocanoe/",
     "https://github.com/robertcanoe"
@@ -40,34 +71,49 @@ const schema = {
   <head>
 
     <meta charset="UTF-8" />
-    <meta name="author" content="Roberto Cano Estevez" />
+    <meta name="author" content="Roberto Cano Estévez" />
     <meta name="description" content={pageDescription} />
     <meta name="robots" content={robotsContent} />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Se ejecuta antes del primer pintado: aplica el tema (el guardado o, si no hay, el del sistema;
+        solo se guarda cuando la persona lo cambia) y marca que hay JS para ocultar únicamente lo que
+        se va a animar. Si las animaciones no arrancan en 3 s, se muestra el contenido tal cual. */}
+    <script is:inline set:html={earlyScript} />
+    <meta name="theme-color" content="#f9fafb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#030712" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href={canonicalUrl.toString()} />
 
+    <link rel="icon" type="image/png" href="/icons/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
-    <meta name="apple-mobile-web-app-title" content="Portfolio de Roberto Cano Estevez" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Portfolio de Roberto Cano Estévez" />
     <link rel="manifest" href="/icons/site.webmanifest" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
-    <meta property="og:site_name" content="Portfolio de Roberto Cano Estevez" />
+    <meta property="og:site_name" content="Portfolio de Roberto Cano Estévez" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonicalUrl.toString()} />
     <meta property="og:image" content={ogImageUrl.toString()} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={ogImageUrl.toString()} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <meta name="generator" content={Astro.generator} />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     <title>{title}</title>
-    <ClientRouter />
+    <script>
+      import "../scripts/animations";
+    </script>
   </head>
 
   <body class="relative text-black dark:text-white">
@@ -81,8 +127,37 @@ const schema = {
     <slot />
     <Footer />
     <style is:global>
+      /* El tema es por clase (.dark), no por preferencia del sistema. */
       :root {
-        color-scheme: light dark;
+        color-scheme: light;
+      }
+
+      :root.dark {
+        color-scheme: dark;
+      }
+
+      /* Sin JS el selector de tema no hace nada: se oculta. */
+      html:not(.js) #themeToggle {
+        display: none;
+      }
+
+      /*
+       * Animaciones de entrada (src/scripts/animations.ts). El contenido solo se oculta
+       * si hay JS, la persona admite movimiento y el script aún no ha vencido (`anim-skip`).
+       * En cualquier otro caso (sin JS, movimiento reducido, red lenta) se ve de inmediato.
+       */
+      @media (prefers-reduced-motion: no-preference) {
+        html.js:not(.anim-skip) [data-fade-in],
+        html.js:not(.anim-skip) [data-typewriter]:not([data-tw-ready]) .tw-typed {
+          opacity: 0;
+        }
+      }
+
+      @media print {
+        [data-fade-in] {
+          opacity: 1 !important;
+          transform: none !important;
+        }
       }
 
       html {
@@ -102,36 +177,62 @@ const schema = {
           scroll-behavior: auto;
         }
       }
+
+      /*
+       * Menú superior: "píldora" con fondo, borde y desenfoque.
+       * Colores en variables para que sigan el tema por clase (.dark) y no el
+       * del sistema operativo.
+       */
       #header-nav {
-  animation: blur linear both 0.5s;
-  animation-timeline: scroll();
-  animation-range: 0 500px;
-}
+        --nav-bg: rgb(229 229 229);
+        --nav-border: rgb(0 0 0);
+        --nav-shadow: none;
+      }
 
-@keyframes blur {
-  to {
-    backdrop-filter: blur(20px);
-    border-width: 1px;
-    border-color: rgba(0, 0, 0);
-    padding: 0.25rem 0.75rem;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    background-color: rgb(229, 229, 229);
-    border-radius: 9999px;
-  }
-}
+      :root.dark #header-nav {
+        --nav-bg: rgb(0 0 0 / 0.3);
+        --nav-border: transparent;
+        --nav-shadow: 0 5px 50px -5px rgb(0 0 0 / 0.1), 0 0 0 1px rgb(0 0 0 / 0.3);
+        border-color: transparent;
+      }
 
-@media (prefers-color-scheme: dark) {
-  @keyframes blur {
-    to {
-      box-shadow: 0px 5px 50px -5px rgba(0, 0, 0, 0.1), 
-                  0px 0px 0 1px rgba(0, 0, 0, 0.3);
-      background: rgba(0, 0, 0, 0.3);
-      backdrop-filter: blur(20px);
-    }
-  }
-}
+      /* Con soporte: la píldora aparece de forma progresiva en los primeros 500px de scroll.
+         Se usan propiedades individuales (no el atajo `animation`) porque el minificador
+         (Lightning CSS) fusiona `animation-timeline: scroll()` dentro del atajo y el
+         navegador descarta la declaración entera. */
+      @supports (animation-timeline: scroll()) {
+        #header-nav {
+          animation-name: header-nav-scrolled;
+          animation-timing-function: linear;
+          animation-fill-mode: both;
+          animation-timeline: scroll();
+          animation-range: 0 500px;
+        }
+
+        @keyframes header-nav-scrolled {
+          to {
+            background-color: var(--nav-bg);
+            border-width: 1px;
+            border-color: var(--nav-border);
+            box-shadow: var(--nav-shadow);
+            backdrop-filter: blur(20px);
+            padding-block: 0.25rem;
+          }
+        }
+      }
+
+      /* Sin soporte: la píldora se muestra siempre, para que el menú no quede
+         transparente sobre el contenido al hacer scroll. */
+      @supports not (animation-timeline: scroll()) {
+        #header-nav {
+          background-color: var(--nav-bg);
+          border-width: 1px;
+          border-color: var(--nav-border);
+          box-shadow: var(--nav-shadow);
+          backdrop-filter: blur(20px);
+          padding-block: 0.25rem;
+        }
+      }
     </style>
   </body>
 </html>

@@ -5,48 +5,56 @@ import HoverScale from './animations/HoverScale.astro';
 interface Project {
   title: string
   description: string
-  link: string
-  github?: string
   image: string
   tags: string[]
+  /** Sitio publicado. Si no existe, no se muestra el botón "Ver demo". */
+  demo?: string
+  /** Repositorio del código. */
+  repo?: string
 }
 
 const PROJECTS: Project[] = [
   {
     title: "BrewScada",
     description: "Aplicación SCADA para la gestión automatizada de la producción de cerveza en una planta cervecera. Monitorización y control de procesos en tiempo real.",
-    github: "https://github.com/robertcanoe/BrewScada",
+    repo: "https://github.com/robertcanoe/BrewScada",
     image: "/assets/images/projects/img_project1.webp",
-    tags: ["C#", ".NET", "MongoDB", "WinForms"],
-    link: "https://github.com/robertcanoe/BrewScada"
+    tags: ["C#", ".NET", "MongoDB", "WinForms"]
   },
   {
     title: "Escape de la Terminal",
     description: "Juego educativo tipo escape room para aprender comandos de Linux de forma inmersiva, directamente desde la línea de comandos.",
-    github: "https://github.com/robertcanoe/escape-terminal",
+    repo: "https://github.com/robertcanoe/escape-terminal",
     image: "/assets/images/projects/img_project2.webp",
     tags: ["HTML", "CSS", "JavaScript"],
-    link: "https://robertcanoe.github.io/escape-terminal/"
+    demo: "https://robertcanoe.github.io/escape-terminal/"
   },
   {
     title: "Museo Etnológico Web",
-    description: "Sitio web oficial del Museo Etnológico de Almodóvar del Río. Responsive, moderno y con información sobre colecciones, eventos y visitas.",
-    github: "https://github.com/robertcanoe/museo-etnologico-web",
+    description: "Sitio web oficial del Museo Etnológico de Almodóvar del Río: responsive, con galería de la colección, reseñas de visitantes e información de visita y contacto.",
+    repo: "https://github.com/robertcanoe/museo-etnologico-web",
     image: "/assets/images/projects/img_project3.webp",
-    tags: ["React", "TypeScript", "Tailwind CSS"],
-    link: "https://museoetnologico.es"
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    demo: "https://museoetnologico.es"
   },
 ]
+
+// Enlace principal de la tarjeta (imagen y título): la demo si existe y, si no, el repositorio.
+const projects = PROJECTS.map((project) => {
+  const href = project.demo ?? project.repo
+  if (!href) throw new Error(`El proyecto "${project.title}" necesita una demo o un repositorio`)
+  return { ...project, href }
+})
 ---
 
 {/* Primeros dos proyectos en grid de 2 columnas */}
 <div class="grid grid-cols-1 gap-8 md:grid-cols-2 mb-8">
   {
-    PROJECTS.slice(0, 2).map(({ image, title, description, tags, link, github }, index) => (
+    projects.slice(0, 2).map(({ image, title, description, tags, href, demo, repo }, index) => (
       <FadeIn y={50} duration={1} delay={index * 0.2}>
         <HoverScale>
           <article class="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden shadow-md transition-all duration-300 bg-white dark:bg-gray-800 h-full flex flex-col">
-            <a href={link} target="_blank" rel="noopener" class="block overflow-hidden">
+            <a href={href} target="_blank" rel="noopener" class="block overflow-hidden">
               <img
                 class="w-full h-48 object-cover transition-transform duration-300 hover:scale-105"
                 src={image}
@@ -58,7 +66,7 @@ const PROJECTS: Project[] = [
             </a>
             <div class="p-6 flex flex-col flex-1">
               <h3 class="text-xl font-semibold mb-3">
-                <a href={link} target="_blank" rel="noopener" class="hover:text-blue-500 dark:hover:text-blue-400 transition-colors duration-300">
+                <a href={href} target="_blank" rel="noopener" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-300">
                   {title}
                 </a>
               </h3>
@@ -71,20 +79,22 @@ const PROJECTS: Project[] = [
                 ))}
               </div>
               <div class="flex gap-4 mt-auto">
-                <a
-                  href={link}
-                  target="_blank"
-                  rel="noopener"
-                  class="inline-flex items-center gap-1.5 text-sm bg-blue-500 hover:bg-blue-600 text-white px-3 py-1.5 rounded-lg transition-colors"
-                >
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                  </svg>
-                  Ver demo
-                </a>
-                {github && (
+                {demo && (
                   <a
-                    href={github}
+                    href={demo}
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex items-center gap-1.5 text-sm bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg transition-colors"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                    Ver demo
+                  </a>
+                )}
+                {repo && (
+                  <a
+                    href={repo}
                     target="_blank"
                     rel="noopener"
                     class="inline-flex items-center gap-1.5 text-sm text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors border border-blue-300 dark:border-blue-600 px-3 py-1.5 rounded-lg"
@@ -107,13 +117,13 @@ const PROJECTS: Project[] = [
 {/* Tercer proyecto destacado en ancho completo */}
 <div class="mt-12">
   {
-    PROJECTS.slice(2, 3).map(({ image, title, description, tags, link, github }) => (
+    projects.slice(2, 3).map(({ image, title, description, tags, href, demo, repo }) => (
       <FadeIn y={50} duration={1} delay={0.4}>
         <HoverScale>
           <article class="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden shadow-lg transition-all duration-300 bg-white dark:bg-gray-800">
             <div class="md:flex">
               <div class="md:w-1/2 md:h-[300px]">
-                <a href={link} target="_blank" rel="noopener" class="block h-full overflow-hidden">
+                <a href={href} target="_blank" rel="noopener" class="block h-full overflow-hidden">
                   <img
                     class="w-full h-64 md:h-full object-cover object-center transition-transform duration-300 hover:scale-105"
                     src={image}
@@ -126,7 +136,7 @@ const PROJECTS: Project[] = [
               </div>
               <div class="p-6 md:w-1/2 flex flex-col justify-center">
                 <h3 class="text-2xl font-semibold mb-4">
-                  <a href={link} target="_blank" rel="noopener" class="hover:text-blue-500 dark:hover:text-blue-400 transition-colors duration-300">
+                  <a href={href} target="_blank" rel="noopener" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-300">
                     {title}
                   </a>
                 </h3>
@@ -139,20 +149,22 @@ const PROJECTS: Project[] = [
                   ))}
                 </div>
                 <div class="flex gap-4">
-                  <a
-                    href={link}
-                    target="_blank"
-                    rel="noopener"
-                    class="inline-flex items-center gap-1.5 text-sm bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors"
-                  >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                    </svg>
-                    Ver demo
-                  </a>
-                  {github && (
+                  {demo && (
                     <a
-                      href={github}
+                      href={demo}
+                      target="_blank"
+                      rel="noopener"
+                      class="inline-flex items-center gap-1.5 text-sm bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors"
+                    >
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                      </svg>
+                      Ver demo
+                    </a>
+                  )}
+                  {repo && (
+                    <a
+                      href={repo}
                       target="_blank"
                       rel="noopener"
                       class="inline-flex items-center gap-1.5 text-sm text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors border border-blue-300 dark:border-blue-600 px-4 py-2 rounded-lg"

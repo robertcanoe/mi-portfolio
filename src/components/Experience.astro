@@ -13,7 +13,7 @@ interface Experience {
 
 const EXPERIENCE: Experience[] = [
   {
-    title: "Programador de Sistemas SCADA",
+    title: "Ingeniero de Sistemas SCADA",
     company: "Indra Group",
     location: "Córdoba · Híbrido",
     startDate: "Junio 2026",
@@ -71,7 +71,7 @@ const EXPERIENCE: Experience[] = [
 ]
 ---
 
-<div class="relative mx-12 pb-12">
+<div class="relative sm:mx-12 pb-12">
   {
     EXPERIENCE.map((experience, index) => (
       <FadeIn x={-30} duration={1.2} delay={index * 0.4}>
@@ -86,20 +86,20 @@ const EXPERIENCE: Experience[] = [
               </h3>
               {experience.current && (
                 <span class="inline-flex items-center gap-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-medium px-2.5 py-0.5 rounded-full border border-green-300 dark:border-green-700">
-                  <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-green-500 motion-safe:animate-pulse"></span>
                   Actual
                 </span>
               )}
             </div>
-            <time class="block mb-2 text-sm font-normal leading-none text-gray-400 dark:text-gray-500 transition-colors duration-300 group-hover:text-blue-500 dark:group-hover:text-blue-400">
+            <p class="mb-2 text-sm font-normal leading-none text-gray-600 dark:text-gray-400 transition-colors duration-300 group-hover:text-blue-600 dark:group-hover:text-blue-400">
               {experience.startDate} - {experience.endDate}
-            </time>
-            <p class="mb-4 text-base font-normal text-gray-500 dark:text-gray-400 transition-colors duration-300 group-hover:text-gray-700 dark:group-hover:text-gray-300">
+            </p>
+            <p class="mb-4 text-base font-normal text-gray-600 dark:text-gray-400 transition-colors duration-300 group-hover:text-gray-700 dark:group-hover:text-gray-300">
               {experience.location}
             </p>
             <ul class="list-disc ml-4">
               {experience.description.map((item) => (
-                <li class="mb-2 text-base font-normal text-gray-500 dark:text-gray-400 transition-colors duration-300 group-hover:text-gray-700 dark:group-hover:text-gray-300">
+                <li class="mb-2 text-base font-normal text-gray-600 dark:text-gray-400 transition-colors duration-300 group-hover:text-gray-700 dark:group-hover:text-gray-300">
                   {item}
                 </li>
               ))}

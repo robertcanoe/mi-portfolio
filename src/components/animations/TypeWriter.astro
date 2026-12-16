@@ -22,6 +22,12 @@ const {
 } = Astro.props;
 ---
 
+{/*
+  El texto completo está en el HTML (sin JS, con movimiento reducido, buscadores y lectores
+  de pantalla lo ven entero). Si hay animación, src/scripts/animations.ts mueve el texto aún
+  no "escrito" de .tw-typed a .tw-rest (oculto visualmente pero presente en el DOM).
+  El cursor es contenido generado por CSS para que no forme parte del texto del elemento.
+*/}
 <span
   class:list={["tw-root", className]}
   data-typewriter
@@ -31,102 +37,7 @@ const {
   data-loop={loop}
   data-loop-delay={loopDelay}
   data-intersect={intersect}
->
-  <span class="tw-text" aria-live="polite" aria-label={text}></span>
-  {cursor && <span class="tw-cursor" aria-hidden="true">|</span>}
-</span>
-
-<script>
-  const instances = new WeakMap<Element, () => void>();
-
-  function runTypewriter(wrapper: Element) {
-    const text      = wrapper.getAttribute("data-text") ?? "";
-    const delay     = Number(wrapper.getAttribute("data-delay"))      || 0;
-    const speed     = Number(wrapper.getAttribute("data-speed"))      || 50;
-    const loop      = wrapper.getAttribute("data-loop")      === "true";
-    const loopDelay = Number(wrapper.getAttribute("data-loop-delay")) || 2000;
-
-    const textEl   = wrapper.querySelector<HTMLElement>(".tw-text");
-    const cursorEl = wrapper.querySelector<HTMLElement>(".tw-cursor");
-
-    if (!textEl) return;
-
-    instances.get(wrapper)?.();
-
-    let cancelled = false;
-    let timerId: ReturnType<typeof setTimeout>;
-
-    instances.set(wrapper, () => {
-      cancelled = true;
-      clearTimeout(timerId);
-    });
-
-    const setCursorTyping = (typing: boolean) => {
-      cursorEl?.classList.toggle("tw-cursor--typing", typing);
-      cursorEl?.classList.remove("tw-cursor--hidden");
-    };
-    const hideCursor = () => cursorEl?.classList.add("tw-cursor--hidden");
-
-    function type() {
-      if (cancelled) return;
-      textEl!.textContent = "";
-      setCursorTyping(true);
-      let i = 0;
-
-      const addChar = () => {
-        if (cancelled) return;
-        if (i < text.length) {
-          textEl!.textContent = text.substring(0, ++i);
-          timerId = setTimeout(addChar, speed);
-        } else {
-          setCursorTyping(false);
-          timerId = setTimeout(loop ? erase : hideCursor, loop ? loopDelay : 1500);
-        }
-      };
-      addChar();
-    }
-
-    function erase() {
-      if (cancelled) return;
-      setCursorTyping(true);
-      const shrink = () => {
-        if (cancelled) return;
-        const current = textEl!.textContent ?? "";
-        if (current.length > 0) {
-          textEl!.textContent = current.slice(0, -1);
-          timerId = setTimeout(shrink, speed / 2);
-        } else {
-          timerId = setTimeout(type, 400);
-        }
-      };
-      shrink();
-    }
-
-    timerId = setTimeout(type, delay);
-  }
-
-  function initAll() {
-    document.querySelectorAll<Element>("[data-typewriter]").forEach((el) => {
-      const useIntersect = el.getAttribute("data-intersect") !== "false";
-
-      if (useIntersect) {
-        const observer = new IntersectionObserver(
-          ([entry]) => {
-            if (!entry.isIntersecting) return;
-            observer.unobserve(el);
-            runTypewriter(el);
-          },
-          { threshold: 0.2 }
-        );
-        observer.observe(el);
-      } else {
-        runTypewriter(el);
-      }
-    });
-  }
-
-  document.addEventListener("astro:page-load", initAll);
-</script>
+><span class="tw-typed">{text}</span>{cursor && <span class="tw-cursor" aria-hidden="true" />}<span class="tw-rest"></span></span>
 
 <style>
   .tw-root {
@@ -135,21 +46,38 @@ const {
     gap: 1px;
   }
 
+  /* Texto pendiente de "escribir": fuera del flujo y de la vista, pero accesible. */
+  .tw-rest {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Oculto por defecto: solo se muestra cuando el script anima el texto. */
   .tw-cursor {
     display: inline-block;
     font-weight: 300;
-    animation: tw-blink 1s step-end infinite;
+    opacity: 0;
     transition: opacity 0.4s ease;
   }
 
-  .tw-cursor--typing {
-    animation: none;
-    opacity: 1;
+  .tw-cursor::before {
+    content: "|";
   }
 
-  .tw-cursor--hidden {
-    animation: none;
-    opacity: 0;
+  .tw-cursor--blink {
+    opacity: 1;
+    animation: tw-blink 1s step-end infinite;
+  }
+
+  .tw-cursor--typing {
+    opacity: 1;
   }
 
   @keyframes tw-blink {

@@ -1,17 +1,19 @@
-FROM node:20
+# Entorno de desarrollo del portfolio (Astro dev server).
+# Astro 7 exige Node >= 22.23.4.
+FROM node:22-slim
 
-RUN npm install -g pnpm
-
-# RUN git clone https://github.com/robertcanoe/mi-portfolio.git
+# La versión de pnpm sale del campo "packageManager" de package.json (Corepack).
+RUN corepack enable
 
 WORKDIR /app
 
-COPY . /app
+# Primero solo los ficheros de dependencias, para aprovechar la caché de capas.
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
 
-RUN pnpm install
+COPY . .
 
-# EXPOSE 4321 -> no hace falta porque al hacer el pnpm run dev se expone el puerto 4321 por default
+EXPOSE 4321
 
-CMD pnpm run dev
-
-# Para el docker run no olvidar poner el --network=host para que pueda acceder a la red local
+# --host: escucha en todas las interfaces para que el puerto publicado sea accesible desde fuera del contenedor.
+CMD ["pnpm", "dev", "--host"]
