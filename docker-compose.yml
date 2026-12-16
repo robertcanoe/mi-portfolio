@@ -1,4 +1,3 @@
-version: '3.8'
 services:
   astro:
     build:
@@ -7,8 +6,9 @@ services:
     ports:
       - "4321:4321"
     volumes:
-      - ./package.json:/app/package.json
-      - ./src:/app/src
+      # Código fuente y configuración en caliente...
+      - .:/app
+      # ...pero node_modules se queda el del contenedor (el del host puede ser de otro sistema operativo).
+      - /app/node_modules
     environment:
       - NODE_ENV=development
-    command: pnpm run dev
