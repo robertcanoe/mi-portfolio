@@ -2,7 +2,6 @@
 import "@fontsource-variable/onest"
 import Header from "../components/Header.astro"
 import Footer from "../components/Footer.astro"
-import { ClientRouter } from "astro:transitions"
 
 interface Props {
   title: string
@@ -48,6 +47,26 @@ const schema = {
     <meta name="description" content={pageDescription} />
     <meta name="robots" content={robotsContent} />
     <meta name="viewport" content="width=device-width" />
+    {/* Se ejecuta antes del primer pintado: aplica el tema (el guardado o, si no hay, el del sistema;
+        solo se guarda cuando la persona lo cambia) y marca que hay JS para ocultar únicamente lo que
+        se va a animar. Si las animaciones no arrancan en 3 s, se muestra el contenido tal cual. */}
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var stored = null;
+        try {
+          stored = localStorage.getItem("theme");
+        } catch (e) {}
+        var dark =
+          stored === "dark" ||
+          (stored !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        root.classList.toggle("dark", dark);
+        root.classList.add("js");
+        setTimeout(function () {
+          if (!root.classList.contains("anim-ready")) root.classList.add("anim-skip");
+        }, 3000);
+      })();
+    </script>
     <meta name="theme-color" content="#0f172a" />
     <link rel="canonical" href={canonicalUrl.toString()} />
 
@@ -71,7 +90,9 @@ const schema = {
     <meta name="generator" content={Astro.generator} />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     <title>{title}</title>
-    <ClientRouter />
+    <script>
+      import "../scripts/animations";
+    </script>
   </head>
 
   <body class="relative text-black dark:text-white">
@@ -85,8 +106,37 @@ const schema = {
     <slot />
     <Footer />
     <style is:global>
+      /* El tema es por clase (.dark), no por preferencia del sistema. */
       :root {
-        color-scheme: light dark;
+        color-scheme: light;
+      }
+
+      :root.dark {
+        color-scheme: dark;
+      }
+
+      /* Sin JS el selector de tema no hace nada: se oculta. */
+      html:not(.js) #themeToggle {
+        display: none;
+      }
+
+      /*
+       * Animaciones de entrada (src/scripts/animations.ts). El contenido solo se oculta
+       * si hay JS, la persona admite movimiento y el script aún no ha vencido (`anim-skip`).
+       * En cualquier otro caso (sin JS, movimiento reducido, red lenta) se ve de inmediato.
+       */
+      @media (prefers-reduced-motion: no-preference) {
+        html.js:not(.anim-skip) [data-fade-in],
+        html.js:not(.anim-skip) [data-typewriter]:not([data-tw-ready]) .tw-typed {
+          opacity: 0;
+        }
+      }
+
+      @media print {
+        [data-fade-in] {
+          opacity: 1 !important;
+          transform: none !important;
+        }
       }
 
       html {
