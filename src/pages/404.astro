@@ -1,3 +1,26 @@
 ---
-return Astro.redirect("/")
+import Layout from "../layouts/Layout.astro"
+import SectionContainer from "../components/SectionContainer.astro"
 ---
+
+<Layout
+  title="Página no encontrada · Roberto Cano Estévez"
+  description="La página que buscas no existe o se ha movido."
+  noindex
+>
+  <main class="px-4 pb-16 md:pb-24">
+    <SectionContainer class="py-28 md:py-40 text-center">
+      <p class="text-sm font-semibold text-blue-600 dark:text-blue-400">Error 404</p>
+      <h1 class="mt-2 text-4xl font-bold">Página no encontrada</h1>
+      <p class="mt-4 text-gray-600 dark:text-gray-300">
+        La dirección que buscas no existe o se ha movido.
+      </p>
+      <a
+        href="/"
+        class="mt-8 inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-white transition-colors hover:bg-blue-700"
+      >
+        Volver al inicio
+      </a>
+    </SectionContainer>
+  </main>
+</Layout>

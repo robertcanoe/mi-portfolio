@@ -139,6 +139,8 @@ function initHoverScale(gsap: Gsap) {
 async function init() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (root.classList.contains("anim-skip")) return;
+  // Páginas sin elementos animados (p. ej. la 404): no se descarga GSAP.
+  if (!document.querySelector('[data-fade-in], [data-typewriter], [data-gsap="hover-scale"]')) return;
 
   const [{ gsap }, { ScrollTrigger }] = await Promise.all([
     import("gsap"),
