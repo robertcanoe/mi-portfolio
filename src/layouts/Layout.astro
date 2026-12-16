@@ -106,36 +106,62 @@ const schema = {
           scroll-behavior: auto;
         }
       }
+
+      /*
+       * Menú superior: "píldora" con fondo, borde y desenfoque.
+       * Colores en variables para que sigan el tema por clase (.dark) y no el
+       * del sistema operativo.
+       */
       #header-nav {
-  animation: blur linear both 0.5s;
-  animation-timeline: scroll();
-  animation-range: 0 500px;
-}
+        --nav-bg: rgb(229 229 229);
+        --nav-border: rgb(0 0 0);
+        --nav-shadow: none;
+      }
 
-@keyframes blur {
-  to {
-    backdrop-filter: blur(20px);
-    border-width: 1px;
-    border-color: rgba(0, 0, 0);
-    padding: 0.25rem 0.75rem;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    background-color: rgb(229, 229, 229);
-    border-radius: 9999px;
-  }
-}
+      :root.dark #header-nav {
+        --nav-bg: rgb(0 0 0 / 0.3);
+        --nav-border: transparent;
+        --nav-shadow: 0 5px 50px -5px rgb(0 0 0 / 0.1), 0 0 0 1px rgb(0 0 0 / 0.3);
+        border-color: transparent;
+      }
 
-@media (prefers-color-scheme: dark) {
-  @keyframes blur {
-    to {
-      box-shadow: 0px 5px 50px -5px rgba(0, 0, 0, 0.1), 
-                  0px 0px 0 1px rgba(0, 0, 0, 0.3);
-      background: rgba(0, 0, 0, 0.3);
-      backdrop-filter: blur(20px);
-    }
-  }
-}
+      /* Con soporte: la píldora aparece de forma progresiva en los primeros 500px de scroll.
+         Se usan propiedades individuales (no el atajo `animation`) porque el minificador
+         (Lightning CSS) fusiona `animation-timeline: scroll()` dentro del atajo y el
+         navegador descarta la declaración entera. */
+      @supports (animation-timeline: scroll()) {
+        #header-nav {
+          animation-name: header-nav-scrolled;
+          animation-timing-function: linear;
+          animation-fill-mode: both;
+          animation-timeline: scroll();
+          animation-range: 0 500px;
+        }
+
+        @keyframes header-nav-scrolled {
+          to {
+            background-color: var(--nav-bg);
+            border-width: 1px;
+            border-color: var(--nav-border);
+            box-shadow: var(--nav-shadow);
+            backdrop-filter: blur(20px);
+            padding-block: 0.25rem;
+          }
+        }
+      }
+
+      /* Sin soporte: la píldora se muestra siempre, para que el menú no quede
+         transparente sobre el contenido al hacer scroll. */
+      @supports not (animation-timeline: scroll()) {
+        #header-nav {
+          background-color: var(--nav-bg);
+          border-width: 1px;
+          border-color: var(--nav-border);
+          box-shadow: var(--nav-shadow);
+          backdrop-filter: blur(20px);
+          padding-block: 0.25rem;
+        }
+      }
     </style>
   </body>
 </html>
