@@ -130,10 +130,19 @@ const schema = {
       /* El tema es por clase (.dark), no por preferencia del sistema. */
       :root {
         color-scheme: light;
+        --focus-ring: #1d4ed8;
       }
 
       :root.dark {
         color-scheme: dark;
+        --focus-ring: #93c5fd;
+      }
+
+      /* Foco de teclado: el mismo anillo visible en todo lo interactivo (≥3:1 sobre el fondo en los dos temas). */
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--focus-ring);
+        outline-offset: 3px;
       }
 
       /* Sin JS el selector de tema no hace nada: se oculta. */
