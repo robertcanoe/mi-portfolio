@@ -93,7 +93,7 @@ function initTypewriters() {
   });
 }
 
-/** Aparición al hacer scroll de los bloques marcados con `data-fade-in`. */
+/** Aparición al hacer scroll de los bloques marcados con `data-fade-in` (una sola vez: no se ocultan al volver a subir). */
 function initFadeIns(gsap: Gsap) {
   document.querySelectorAll<HTMLElement>("[data-fade-in]").forEach((el) => {
     const y = Number(el.dataset.y) || 0;
@@ -114,7 +114,7 @@ function initFadeIns(gsap: Gsap) {
         scrollTrigger: {
           trigger: el,
           start: "top bottom-=100",
-          toggleActions: "play none none reverse",
+          once: true,
         },
       }
     );
@@ -152,6 +152,12 @@ async function init() {
   if (root.classList.contains("anim-skip")) return;
 
   gsap.registerPlugin(ScrollTrigger);
+  // Entrada con ancla (p. ej. `/#sobre-mi`, el enlace del menú desde la 404): el recálculo que ScrollTrigger hace
+  // en `load` lleva el scroll a 0 y estropea el salto del navegador a la sección (la página se queda arriba o a
+  // medias). Con ancla no se recalcula en `load`; sí al redimensionar. Sin ancla no cambia nada. Contrapartida: si
+  // el diseño cambia entre el arranque y `load` (p. ej. una fuente que tarda), los bloques que aún faltan por
+  // aparecer pueden hacerlo unas decenas de píxeles antes o después.
+  if (location.hash) ScrollTrigger.config({ autoRefreshEvents: "visibilitychange,DOMContentLoaded,resize" });
   initTypewriters();
   initFadeIns(gsap);
   initHoverScale(gsap);
