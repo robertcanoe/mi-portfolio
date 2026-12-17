@@ -40,28 +40,16 @@ const {
 ><span class="tw-typed">{text}</span>{cursor && <span class="tw-cursor" aria-hidden="true" />}<span class="tw-rest"></span></span>
 
 <style>
-  .tw-root {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 1px;
-  }
-
-  /* Texto pendiente de "escribir": fuera del flujo y de la vista, pero accesible. */
+  /* Texto pendiente de "escribir": ya ocupa su sitio (el bloque no se mueve mientras se escribe),
+     pero no se ve. Sigue en el DOM y lo leen los lectores de pantalla. */
   .tw-rest {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
+    opacity: 0;
   }
 
-  /* Oculto por defecto: solo se muestra cuando el script anima el texto. */
+  /* Oculto por defecto: solo se muestra cuando el script anima el texto. Va fuera del flujo para
+     no empujar las letras. */
   .tw-cursor {
-    display: inline-block;
+    position: absolute;
     font-weight: 300;
     opacity: 0;
     transition: opacity 0.4s ease;
