@@ -7,6 +7,8 @@ interface Experience {
   location: string
   startDate: string
   endDate: string
+  /** Frase de resumen opcional antes de la lista. */
+  summary?: string
   description: string[]
   current?: boolean
 }
@@ -19,11 +21,13 @@ const EXPERIENCE: Experience[] = [
     startDate: "Junio 2026",
     endDate: "Actualidad",
     current: true,
+    summary: "Integración y desarrollo de soluciones SCADA para entornos industriales (Industria 4.0)",
     description: [
-      "Integración y desarrollo de soluciones SCADA web para entornos industriales (Industria 4.0).",
-      "Desarrollo y configuración de interfaces HMI/SCADA mediante arquitecturas web.",
-      "Implementación de pasarelas de comunicación OT/IT conectando PLCs y dispositivos de planta mediante OPC UA y S7 Plus.",
-      "Integración de datos de planta con sistemas corporativos MES para la monitorización en tiempo real."
+      "Puesta en marcha y comisionado en fábrica de las líneas de producción para programas de Defensa en Córdoba.",
+      "Desarrollo y configuración de interfaces HMI y sistemas SCADA con WinCC Unified.",
+      "Implementación de pasarelas de comunicación OT/IT conectando PLCs y dispositivos de planta mediante canales y protocolos OPC UA y S7 Plus.",
+      "Integración de datos de planta con sistemas corporativos MES para la monitorización en tiempo real.",
+      "Pruebas de campo, verificación de señales y diagnóstico de comunicaciones industriales en entorno de fabricación."
     ]
   },
   {
@@ -103,7 +107,15 @@ const EXPERIENCE: Experience[] = [
             {experience.title} <span class="sr-only">· </span><span class="block text-base font-medium text-gray-700 dark:text-gray-300">{experience.company}</span>
           </h3>
           <p class="mt-1 text-base text-gray-600 dark:text-gray-400">{experience.location}</p>
-          <ul class="mt-4 max-w-prose list-disc space-y-2 ps-4 text-base text-gray-600 dark:text-gray-400">
+          {experience.summary && (
+            <p class="mt-4 max-w-prose text-base text-gray-700 dark:text-gray-300">{experience.summary}</p>
+          )}
+          <ul
+            class:list={[
+              "max-w-prose list-disc space-y-2 ps-4 text-base text-gray-600 dark:text-gray-400",
+              experience.summary ? "mt-3" : "mt-4",
+            ]}
+          >
             {experience.description.map((item) => (
               <li>{item}</li>
             ))}
