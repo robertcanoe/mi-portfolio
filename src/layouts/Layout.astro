@@ -79,8 +79,8 @@ const schema = {
         solo se guarda cuando la persona lo cambia) y marca que hay JS para ocultar únicamente lo que
         se va a animar. Si las animaciones no arrancan en 3 s, se muestra el contenido tal cual. */}
     <script is:inline set:html={earlyScript} />
-    <meta name="theme-color" content="#f9fafb" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#030712" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href={canonicalUrl.toString()} />
 
     <link rel="icon" type="image/png" href="/icons/favicon-96x96.png" sizes="96x96" />
@@ -117,11 +117,14 @@ const schema = {
   </head>
 
   <body class="relative text-black dark:text-white">
-    <div
-      class="absolute top-0 bottom-0 z-[-2] min-h-screen w-full bg-gray-50 dark:bg-gray-950
-      bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(217,216,255,0.5),rgba(255,255,255,0.9))]
-      dark:bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]"
-    >
+    <div class="absolute top-0 bottom-0 z-[-2] min-h-screen w-full bg-gray-50 dark:bg-gray-950">
+      <div
+        class="absolute inset-x-0 top-0 h-[720px] bg-top bg-[size:40px_40px]
+        bg-[linear-gradient(to_right,rgb(15_23_42/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(15_23_42/0.05)_1px,transparent_1px)]
+        dark:bg-[linear-gradient(to_right,rgb(255_255_255/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.05)_1px,transparent_1px)]
+        [mask-image:linear-gradient(to_bottom,black,transparent)]"
+      >
+      </div>
     </div>
     <Header />
     <slot />
@@ -130,10 +133,19 @@ const schema = {
       /* El tema es por clase (.dark), no por preferencia del sistema. */
       :root {
         color-scheme: light;
+        --focus-ring: #1d4ed8;
       }
 
       :root.dark {
         color-scheme: dark;
+        --focus-ring: #93c5fd;
+      }
+
+      /* Foco de teclado: el mismo anillo visible en todo lo interactivo (≥3:1 sobre el fondo en los dos temas). */
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--focus-ring);
+        outline-offset: 3px;
       }
 
       /* Sin JS el selector de tema no hace nada: se oculta. */
@@ -184,19 +196,20 @@ const schema = {
        * del sistema operativo.
        */
       #header-nav {
-        --nav-bg: rgb(229 229 229);
-        --nav-border: rgb(0 0 0);
-        --nav-shadow: none;
+        --nav-bg: rgb(255 255 255 / 0.85);
+        --nav-border: rgb(226 232 240);
+        --nav-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 8px 24px -12px rgb(0 0 0 / 0.15);
       }
 
       :root.dark #header-nav {
-        --nav-bg: rgb(0 0 0 / 0.3);
-        --nav-border: transparent;
-        --nav-shadow: 0 5px 50px -5px rgb(0 0 0 / 0.1), 0 0 0 1px rgb(0 0 0 / 0.3);
+        --nav-bg: rgb(2 6 23 / 0.8);
+        --nav-border: rgb(255 255 255 / 0.1);
+        --nav-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.6);
         border-color: transparent;
       }
 
-      /* Con soporte: la píldora aparece de forma progresiva en los primeros 500px de scroll.
+      /* Con soporte: la píldora se forma en los primeros 24 px de scroll, antes de que el contenido
+         pase por debajo (así el texto del menú nunca queda sobre el contenido sin fondo).
          Se usan propiedades individuales (no el atajo `animation`) porque el minificador
          (Lightning CSS) fusiona `animation-timeline: scroll()` dentro del atajo y el
          navegador descarta la declaración entera. */
@@ -206,7 +219,7 @@ const schema = {
           animation-timing-function: linear;
           animation-fill-mode: both;
           animation-timeline: scroll();
-          animation-range: 0 500px;
+          animation-range: 0 24px;
         }
 
         @keyframes header-nav-scrolled {
