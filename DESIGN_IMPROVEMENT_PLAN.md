@@ -28,7 +28,7 @@
 10. [Criterios de finalización](#10-criterios-de-finalización)
 11. [Decisiones del propietario](#11-decisiones-del-propietario)
 12. [Anexo: herramientas](#12-anexo-herramientas)
-13. [Resultados de la ejecución (plantilla)](#13-resultados-de-la-ejecución-plantilla)
+13. [Resultados de la ejecución](#13-resultados-de-la-ejecución)
 
 ---
 
@@ -4242,56 +4242,168 @@ if __name__ == "__main__":
 
 ---
 
-## 13. Resultados de la ejecución (plantilla)
+## 13. Resultados de la ejecución
 
-> La rellena quien ejecute el plan. No borres las secciones anteriores: describen el plan **previo** a la ejecución.
+> Ejecución del plan tal como está escrito (PR 01–18, sin variantes opcionales y sin vetos) y, además, un PR 19 fuera del plan que corrige la carga con ancla (§13.3, punto 3), pedido por el propietario. Las secciones anteriores describen el plan **previo** a la ejecución y no se han modificado. Este apartado recoge el estado **antes de subir nada**: las ramas `design/00-plan` … `design/19-carga-por-ancla` y la de este apartado (`design/20-resultados`) estaban solo en la copia local del repositorio. Lo que ocurra después (subida, PR, fusión y producción) no está aquí.
 
 ### 13.1 Ramas, commits y verificación
 
 | PR | Rama · commit | Huella coincide | Build | `check.mjs` | Zonas como el plan | Cifras como el plan | Notas |
 |---|---|---|---|---|---|---|---|
-| 00 | `design/00-plan` · | — | | | — | | línea base |
-| 01 | | | | | | | |
-| 02 | | | | | | | |
-| 03 | | | | | | | |
-| 04 | | | | | | | |
-| 05 | | | | | | | |
-| 06 | | | | | | | |
-| 07 | | | | | | | |
-| 08 | | | | | | | |
-| 09 | | | | | | | |
-| 10 | | | | | | | |
-| 11 | | | | | | | |
-| 12 | | | | | | | |
-| 13 | | | | | | | |
-| 14 | | | | | | | |
-| 15 | | | | | | | |
-| 16 | | | | | | | |
-| 17 | | | | | | | |
-| 18 | | | | | | | |
+| 00 | `design/00-plan` · `93f3d5c` | — | solo el de Shiki | 10 · 0 · 0 (`/404`: 10 · 0 · 0) | — | sí (26) | línea base |
+| 01 | `design/01-foco` · `d5b8d1f` | sí | solo el de Shiki | 10 · 0 · 0 | sí | sí (25) | — |
+| 02 | `design/02-neutros-slate` · `4374708` | sí | solo el de Shiki | 10 · 0 · 0 | sí | sí (25) | — |
+| 03 | `design/03-fondo-rejilla` · `e557a8c` | sí | solo el de Shiki | 10 · 0 · 0 | sí | sí (25) | — |
+| 04 | `design/04-escritura-sin-saltos` · `3d9f20a` | sí | solo el de Shiki | 10 · 0 · 0 | sí | sí (25) | — |
+| 05 | `design/05-entrada-rapida` · `b4394d2` | sí | solo el de Shiki | 10 · 0 · 0 | sí | sí (25) | — |
+| 06 | `design/06-ritmo-vertical` · `f99b79f` | sí | solo el de Shiki | 10 · 0 · 0 | sí | sí (25) | `hashload.mjs`: 1 pasada no válida, repetida (§13.3) |
+| 07 | `design/07-menu` · `05dc31f` | sí | solo el de Shiki | 10 · 0 · 0 | sí | sí (25) | — |
+| 08 | `design/08-hero` · `c5e7408` | sí | solo el de Shiki | 10 · 0 · 0 | sí | sí (25) | — |
+| 09 | `design/09-experiencia` · `02ca243` | sí | solo el de Shiki | 10 · 0 · 0 | sí | sí (25) | — |
+| 10 | `design/10-proyectos` · `ad43d20` | sí | solo el de Shiki | 10 · 0 · 0 | sí | sí (25) | — |
+| 11 | `design/11-sobre-mi` · `2a62b86` | sí | solo el de Shiki | 10 · 0 · 0 | sí | sí (25) | — |
+| 12 | `design/12-pie` · `a8bc68d` | sí | solo el de Shiki | 10 · 0 · 0 | sí | sí (25) | `hashload.mjs`: 1 pasada no válida, repetida (§13.3) |
+| 13 | `design/13-pagina-404` · `ccc968c` | sí | solo el de Shiki | 10 · 0 · 0 (`/404`: 10 · 0 · 0) | sí | sí (26) | — |
+| 14 | `design/14-mysql-oscuro` · `5fb4a7d` | sí | solo el de Shiki | 10 · 0 · 0 | sí | sí (25) | — |
+| 15 | `design/15-experiencia-linkedin` · `32be0e6` | sí | solo el de Shiki | 10 · 0 · 0 | sí | sí (25) | — |
+| 16 | `design/16-hero-web-fuera-del-trabajo` · `2e63053` | sí | solo el de Shiki | 10 · 0 · 0 | sí | sí (25) | — |
+| 17 | `design/17-titulo-desarrollo-web` · `17a1192` | sí | solo el de Shiki | 10 · 0 · 0 | sí | sí (25) | — |
+| 18 | `design/18-etiquetas-ot` · `f46a299` | sí | solo el de Shiki | 10 · 0 · 0 (`/404`: 10 · 0 · 0) | sí | sí (26) | — |
+| 19 | `design/19-carga-por-ancla` · `e570b2d` | nueva (§13.3) | solo el de Shiki | 10 · 0 · 0 (`/404`: 10 · 0 · 0) | sí | sí (25) | Fuera del plan, pedido por el propietario: carga con ancla (§13.3, punto 3) |
+
+Cómo leer la tabla:
+
+- **Rama · commit**: ramas apiladas, cada una desde la anterior, con un commit por PR (el mensaje es el del plan, salvo el del PR 19) y `git status` limpio después. Los 20 commits (00–19) llevan la identidad de Git del entorno (ni el nombre ni el correo del propietario) y las líneas de atribución que indicaba el entorno al hacerlos.
+- **Huella coincide**: `git rev-parse HEAD:src HEAD:public HEAD:tailwind.config.js` da los tres valores del PR; los archivos cambiados y los +/− son los de la línea «Archivos» del PR. Tras cada PR, además, el bloque del §0.2 dio `OK · 0 · 0 · 0 · 1`. El PR 19 no está en el plan y no tiene huella prevista: su árbol es el del PR 18 con `src/scripts/animations.ts` cambiado (+6 −0); `public` y `tailwind.config.js` son idénticos a los del PR 18 (`4f681b5c963b431febd93fa5ac74971164ea78c5` / `2650470e5889795bddb68793680053160032a2c3` / `2c9749561b6e457933ae613c527ac18024c65787`).
+- **Build**: `pnpm build` sin errores y con el único aviso conocido (Shiki y CSP).
+- **`check.mjs`**: escenarios · incidencias · violaciones de axe en `/` (en 00, 13, 18 y 19 también en `/404`, entre paréntesis).
+- **Zonas como el plan**: las zonas que debían cambiar cambian (en las 4 capturas que dice el plan) y las que debían quedar idénticas tienen 0 píxeles distintos. En el PR 19 no cambia ninguna: las 8 zonas dan 0 píxeles.
+- **Cifras como el plan**: filas comparadas (número entre paréntesis) con «Resultado esperado» del PR y, en las que el PR no menciona, con el estado anterior medido; las de tiempo, con la tolerancia del §0.4. En el estado 00, las 26 filas son iguales a la columna «Antes» del §9.3. En el PR 19, las 25 filas se comparan con el estado 18.
 
 ### 13.2 Cifras antes y después (misma sesión)
 
 | Cifra | `main` | PR-18 | Igual que el plan (§9.3) |
 |---|---|---|---|
-| Contraste mínimo claro / oscuro | | | |
-| Menú: peor contraste durante el scroll | | | |
-| Textos de menos de 16 px en móvil | | | |
-| Objetivos de menos de 44 / 24 px | | | |
-| Foco poco visible | | | |
-| Entrada: nombre / puesto escritos; desplazamiento | | | |
-| CLS | | | |
-| Lighthouse móvil / escritorio | | | |
-| Peso JS / CSS / HTML (gzip -9) | | | |
+| Contraste mínimo: claro (375 / 1280) · oscuro (375 / 1280) | 4,54 / 4,57 · 5,17 / 5,17 | 5,86 / 5,50 · 5,17 / 5,17 | sí |
+| Menú: peor contraste durante el scroll (0–499 px · ≥ 500 px; claro 375 / 1280 · oscuro 375 / 1280) | 1,83 / 2,82 · 1,56 / 2,00 · 6,00 / 6,00 · 5,18 / 5,08 | 8,96 / 8,89 · 12,06 / 15,10 · 7,41 / 7,41 · 12,48 / 13,75 | sí |
+| Textos de menos de 16 px en móvil (375 px) | 48 | 0 | sí |
+| Objetivos de menos de 44 px (375 / 1280) · de menos de 24 px | 15 / 15 · 0 | 3 / 3 · 0 | sí |
+| Foco poco visible, paradas < 1 / total (1280 claro · 1280 oscuro · 375 claro) | 3/19 · 3/19 · 4/19 | 0/19 · 0/19 · 0/19 | sí |
+| Entrada: nombre / puesto escritos a 375 px · desplazamiento máx. de los bloques (375 / 1280) | 2,7 s / 3,7 s · 20 / 0 px | 1,0 s / 1,5 s · 0 / 0 px | sí, dentro de la tolerancia del §0.4 |
+| CLS durante la entrada (375 / 1280) | 0,034 / 0,002 | 0,002 / 0,000 | sí |
+| Lighthouse (móvil · escritorio): rendimiento/accesibilidad/buenas prácticas/SEO | 99/100/100/100 · 100/100/100/100 | 99/100/100/100 · 100/100/100/100 | puntuaciones y CLS sí; LCP ±0,01 s; FCP de `main` en móvil distinto (ver más abajo) |
+| Peso con gzip -9: JS / CSS / HTML (bytes) | 46.328 / 6.379 / 11.865 | 46.311 / 6.318 / 11.695 | sí |
+
+Notas:
+
+- **Las 26 filas del §9.3**: en el estado 00, todas iguales a la columna «Antes». En el estado 18, 25 iguales y una dentro de la tolerancia: el nombre se escribe en 1,0 s a 375 px (el plan decía 0,9 s; el puesto, 1,5 s en los dos).
+- **Lighthouse** (local, sin compresión ni CDN; mediana de 5 pasadas por perfil; el PR-18 y `main` en la misma sesión, uno detrás de otro):
+
+| Perfil | Estado | Rendimiento / Accesibilidad / Buenas prácticas / SEO | FCP | LCP | TBT | CLS | Speed Index |
+|---|---|---|---|---|---|---|---|
+| Móvil | `main` | 99 / 100 / 100 / 100 | 1,21 s | 1,84 s | 1 ms | 0,015 | 1,21 s |
+| Móvil | PR-18 | 99 / 100 / 100 / 100 | 1,29 s | 1,83 s | 0 ms | 0,001 | 1,29 s |
+| Escritorio | `main` | 100 / 100 / 100 / 100 | 0,33 s | 0,44 s | 0 ms | 0,001 | 0,38 s |
+| Escritorio | PR-18 | 100 / 100 / 100 / 100 | 0,33 s | 0,44 s | 0 ms | 0,000 | 0,35 s |
+
+  - Ninguna puntuación baja y el LCP no empeora: en móvil 1,84 s → 1,83 s; en escritorio 0,44 s → 0,44 s.
+  - Rendimiento en móvil: 99 en `main` y en el PR-18. El PR-18 dio 100 en 1 de 5 pasadas y `main` en 0 de 5. No se da el caso de la duda 5 del §11 (mediana de 100 en `main` y de 99 en el PR-18); no hizo falta parar.
+  - El FCP de `main` en móvil salió 1,21 s (el plan: 1,07 s). Es la carrera de la fuente que describe el §9.3 (el FCP simulado cae en una de dos bandas); no es un criterio del plan.
+
+**PR 19 frente al PR 18** (otra sesión de medida, ambos uno detrás de otro):
+
+- Las 25 filas de `cifras.py` son iguales salvo el peso con gzip -9: JS 46.311 → 46.370 (+59), CSS 6.318 → 6.327 (+9), HTML 11.695 → 11.696 (+1).
+- La compilación cambia en el JS de `Layout` (el arreglo), en los dos HTML (solo el nombre de ese archivo y el del CSS) y en el CSS (+20 bytes sin comprimir): Tailwind detecta la palabra `resize` de la cadena de eventos del arreglo y genera `.resize{resize:both}`, que ningún elemento usa.
+- Lighthouse (local, mediana de 5 pasadas por perfil):
+
+| Perfil | Estado | Rendimiento / Accesibilidad / Buenas prácticas / SEO | FCP | LCP | TBT | CLS | Speed Index |
+|---|---|---|---|---|---|---|---|
+| Móvil | PR-18 | 99 / 100 / 100 / 100 | 1,30 s | 1,84 s | 6 ms | 0,001 | 1,30 s |
+| Móvil | PR-19 | 99 / 100 / 100 / 100 | 1,30 s | 1,84 s | 0 ms | 0,001 | 1,30 s |
+| Escritorio | PR-18 | 100 / 100 / 100 / 100 | 0,33 s | 0,44 s | 0 ms | 0,000 | 0,36 s |
+| Escritorio | PR-19 | 100 / 100 / 100 / 100 | 0,33 s | 0,44 s | 0 ms | 0,000 | 0,35 s |
 
 ### 13.3 Desviaciones respecto al plan
 
-(Qué se hizo distinto, por qué y con qué autorización del propietario.)
+1. **Ejecución con scripts, no a mano.** Los pasos de cada PR se aplicaron con `aplicar-plan.py` (§12.2). Además, unos scripts propios, fuera del repositorio y que no están en ningún commit, leían del plan lo que debía salir (rama, archivos, +/−, huellas, mensaje del commit, tabla «Resultado esperado», zonas) y paraban ante cualquier diferencia. Hicieron solo lo que dice el §0.3: crear la rama, aplicar el PR, comprobar, commitear.
+2. **`hashload.mjs` dio 2 mediciones no válidas** (PR-06 y PR-12): la página no saltó a `#sobre-mi` (`scrollY` en 0) y salió «7 de 13» en el PR-06 y «6 de 13» en el PR-12, valores sin sentido porque nunca se llegó a bajar a esos bloques. La herramienta no lo comprueba. Se repitió solo esa medición, sobre la misma compilación, hasta obtener una con `scrollY` > 1000 (en el PR-12, a la primera repetición), y se guardó la no válida. No se repitió ninguna otra cifra. **Propuesta para el plan**: que `hashload.mjs` dé la pasada por no válida si `scrollY` < 1000.
+3. **La carga directa con ancla (`/#sobre-mi`) fallaba a veces, también en `main`: corregida en el PR 19** (hallazgo, no está en el plan; la corrección la pidió el propietario).
+   - **Cómo se vio.** Para saber si el fallo era de la herramienta o de la página se cargó `/#sobre-mi` 220 veces en `main` y 220 en el PR-18 (Chromium sin caché, en este contenedor; en tandas alternadas y repitiendo `hashload.mjs` ×20 en cada estado), con el criterio «la página llega a más de 1000 px». No saltó al ancla en **9 cargas de `main` (4,1 %)** y en **17 del PR-18 (7,7 %)**. La diferencia no es concluyente (p ≈ 0,16 bilateral), aunque el PR-18 tuvo más fallos que `main` en las cuatro tandas. Ese criterio escondía un segundo modo de fallo (la página se para a medias); se sustituyó por el estricto de más abajo.
+   - **Causa** (confirmada con trazas de `scrollTo` en cada carga y en el código de GSAP instalado, `node_modules/gsap/ScrollTrigger.js`). `ScrollTrigger` vuelve a calcular posiciones en `DOMContentLoaded`, `load`, `resize` y `visibilitychange` (los dos primeros, solo si GSAP ya está registrado cuando llegan); en cada recálculo lleva el scroll a 0 y lo restaura. El navegador va a la sección con desplazamiento suave (`scroll-behavior: smooth` en `Layout.astro`). En la tanda con trazas (60 cargas por estado; tiempos en ms desde que arranca la página), el primer movimiento del scroll llegó entre 57 y 134 ms (mediana 96) en las 107 cargas que no fallaron, y `load` entre 33 y 105 ms. Con GSAP ya registrado, el resultado depende de cuándo llegue `load`: si el salto no ha empezado o acaba de empezar, `scrollTo(0, 0)` lo cancela y la página se queda **arriba**; con el desplazamiento en curso, lo interrumpe y se queda **a medias**; después de terminar, el recálculo restaura la posición y no hay fallo. Si GSAP se registra después de `load`, no hay recálculo en `load` y tampoco fallo. En las 13 cargas con trazas que fallaron (la página terminó en y = 0 o 2), `load` llegó entre 49 y 92 ms y `ScrollTrigger` llamó a `scrollTo(0, 0)` entre 0 y 1 ms después; en las 107 que no fallaron no hubo ninguna llamada a `scrollTo(0, 0)`. En esa tanda con trazas, la mediana de `load` en las cargas que no fallaron fue de 47 ms en `main` y de 54,5 ms en el PR-18; no se ha determinado si esa diferencia es real ni a qué se debería.
+   - **Corrección (PR 19).** En `src/scripts/animations.ts`, con ancla en la dirección se quita `load` de los eventos de recálculo automático (`ScrollTrigger.config({ autoRefreshEvents: "visibilitychange,DOMContentLoaded,resize" })`); sin ancla no cambia nada. `ScrollTrigger` interpreta esa cadena con `indexOf`, así que `DOMContentLoaded` no vuelve a activar `load` (comprobado). Se probó antes volver a saltar a la sección después de `load` (`scrollIntoView`): en 60 cargas normales bajó los fallos de 7 a 1, pero no evita que `load` interrumpa el desplazamiento y en la carga que falló la página terminó arriba aunque se pidió el salto; se descartó a favor de no recalcular en `load`.
+   - **Resultado** (criterio estricto: el borde superior de la sección queda en el borde superior de la ventana, ±2 px, o en el máximo scroll si no llega; A y B alternadas):
+
+| Prueba (Chromium sin caché, en este contenedor; A y B alternadas) | Cargas por lado | Estado 18 (sin el arreglo) | Estado 19 (con el arreglo) |
+|---|---|---|---|
+| Carga normal a `#sobre-mi`, 1280 px | 150 | 5 se quedan arriba, 145 correctas | 150 correctas |
+| Carga normal a `#sobre-mi`, 375 px | 40 | 1 se queda arriba, 39 correctas | 40 correctas |
+| Carga normal a `#experiencia`, 1280 px | 40 | 3 se quedan arriba, 37 correctas | 40 correctas |
+| Carga normal a `#proyectos`, 1280 px | 40 | 2 se quedan arriba, 38 correctas | 40 correctas |
+| Imágenes retrasadas 400 ms (`load` con el desplazamiento en curso), `#sobre-mi`, 1280 px | 12 | 12 se paran a medias (y 1974–2197 de 3166) | 12 correctas |
+| Ídem, `#proyectos`, 1280 px | 8 | 8 se paran a medias (y 1697–1786 de 2116) | 8 correctas |
+| Ídem, `#sobre-mi`, 375 px | 8 | 8 se paran a medias (y 2838–3187 de 5037) | 8 correctas |
+| Ídem, `#experiencia`, 1280 px | 8 | 5 se paran 3–10 px antes de la sección, 3 correctas | 8 correctas |
+| Ídem, `#experiencia`, 375 px | 8 | 8 se paran 7–16 px antes de la sección | 8 correctas |
+| Imágenes retrasadas 1500 ms (`load` con el desplazamiento ya terminado), `#sobre-mi`, 1280 px | 12 | 12 correctas | 12 correctas |
+
+   - En las cargas normales, 11 de 270 fallan sin el arreglo (4,1 %) y 0 de 270 con él (Fisher bilateral, p ≈ 0,0009). Las pruebas con imágenes retrasadas 400 ms reproducen el caso de `load` con el desplazamiento en curso; con 1500 ms, `load` llega cuando ya terminó y no hay fallo en ninguno. El retraso de red es simulado. Con la fuente retrasada 1200 ms, la página termina con el scroll 48 px más abajo de la sección tanto con el arreglo como sin él (el diseño se acorta 48 px al cargarse la fuente, después del salto): es un efecto aparte, que no cambia el PR 19.
+   - **Casos límite** (5 cargas por lado; el arreglo no cambia nada):
+
+| Caso (5 cargas por lado) | Estado 18 | Estado 19 |
+|---|---|---|
+| Sin ancla | y 0 (objetivo 0) · animaciones listas 5/5 · errores 0 | y 0 (objetivo 0) · animaciones listas 5/5 · errores 0 |
+| Ancla inexistente (`#nope`) | y 0 (objetivo 0) · animaciones listas 5/5 · errores 0 | y 0 (objetivo 0) · animaciones listas 5/5 · errores 0 |
+| Ancla mal codificada (`#%E0%A4%A`) | y 0 (objetivo 0) · animaciones listas 5/5 · errores 0 | y 0 (objetivo 0) · animaciones listas 5/5 · errores 0 |
+| Solo `#` | y 0 (objetivo 0) · animaciones listas 5/5 · errores 0 | y 0 (objetivo 0) · animaciones listas 5/5 · errores 0 |
+| `#sobre%20mi` (no coincide con ningún id) | y 0 (objetivo 0) · animaciones listas 5/5 · errores 0 | y 0 (objetivo 0) · animaciones listas 5/5 · errores 0 |
+| `#sobre-mi` con movimiento reducido | y 3166 (objetivo 3166) · animaciones listas 0/5 · errores 0 | y 3166 (objetivo 3166) · animaciones listas 0/5 · errores 0 |
+| `#experiencia` con movimiento reducido | y 574 (objetivo 574) · animaciones listas 0/5 · errores 0 | y 574 (objetivo 574) · animaciones listas 0/5 · errores 0 |
+
+   - **Recarga y «atrás» con ancla en la dirección** (20 ejecuciones por variante). Con ancla, el navegador unas veces conserva la posición guardada y otras va a la ancla, con o sin el arreglo y también sin ningún script; el arreglo no cambia las proporciones. (Una primera tanda de 5 ejecuciones por lado había parecido mostrar una diferencia; con 20 no.)
+
+| Variante (20 ejecuciones) | Salto inicial a la ancla | Recargar desde 1200 px: se queda en 1200 · va a la ancla | «Atrás» desde 1500 px: se queda en 1500 · va a la ancla |
+|---|---|---|---|
+| Estado 18 | 19 de 20 | 7 · 13 | 6 · 14 |
+| Estado 19 | 20 de 20 | 6 · 14 | 6 · 14 |
+| Navegador solo (estado 18 con los scripts bloqueados) | 20 de 20 | 9 · 10 (y 1 en 3214 px) | 2 · 18 |
+
+   - En la fila «Navegador solo», una de las 20 recargas acabó en 3214 px y las demás que fueron a la ancla, en 3166 px. La diferencia (48 px) coincide con el cambio de diseño al cargarse la fuente que se midió más arriba; esa ejecución no se analizó más.
+
+   - **Bloques animados** (`data-fade-in`, 13 por carga; el diseño los revela con el borde superior a 100 px del borde inferior de la ventana y la medida da 117–119 px en las pruebas sin cambio de diseño):
+
+| Prueba | Cargas por lado | Estado 18: ocultos a la vista · sin opacidad 1 al final · margen de aparición mediana (mín–máx) px · cambio de diseño máx. px | Estado 19: lo mismo |
+|---|---|---|---|
+| `#experiencia`, 1280 px | 3 | 0 · 0 · 119 (112–123) · 0 | 0 · 0 · 119 (111–124) · 0 |
+| `#experiencia`, 1280 px, imágenes retrasadas 400 ms | 3 | 0 · 0 · 119 (111–124) · 0 | 0 · 0 · 119 (111–124) · 0 |
+| `#experiencia`, 1280 px, fuente retrasada 1200 ms | 3 | 0 · 0 · 116 (111–125) · 48 | 0 · 0 · 165 (135–171) · 48 |
+| `#experiencia`, 375 px | 3 | 0 · 0 · 117 (111–120) · 0 | 0 · 0 · 117 (112–120) · 0 |
+| `#experiencia`, 375 px, fuente retrasada 1200 ms | 3 | 0 · 0 · 117 (111–120) · 0 | 0 · 0 · 118 (111–120) · 0 |
+
+   - **Contrapartida.** Sin el recálculo de `load`, las posiciones de los bloques que faltan por aparecer se calculan al arrancar GSAP. Si el diseño cambia entre el arranque y `load` (con la fuente retrasada 1200 ms a 1280 px, hasta 48 px), esos bloques aparecen unas decenas de píxeles después de lo previsto (mediana 165 px frente a 116). En las demás pruebas no hubo cambio de diseño ni diferencia, y en ninguna quedó un bloque sin aparecer.
+   - **Otras comprobaciones del PR 19.** `tsc --noEmit` con la configuración estricta del proyecto: sin errores. `hashload.mjs` ×20: 20 pasadas válidas (`scrollY` 3166) y bloques ocultos tras subir: 0 de 13. La compilación del commit es idéntica, archivo a archivo, a la que se usó en las pruebas A/B.
+4. **`lh.mjs` escribe `lh/` en el directorio actual.** Hay que ejecutarlo desde la carpeta de las herramientas (`V`), no desde la raíz del repositorio, o ensucia el árbol. El §9.2 no lo dice; conviene añadirlo.
+5. **Un fallo del script propio de la ejecución en el PR-01** (no del plan): al leer `git status --porcelain` se perdía el primer carácter de la ruta y se detuvo con un «no coincide» falso antes de commitear. Se restauraron los 2 archivos, se borró la rama vacía `design/01-foco` y se rehízo el PR-01 desde cero; no queda rastro en las ramas.
+6. **Dependencias**: `node_modules` no estaba en la copia; se instaló con `pnpm install --frozen-lockfile --prefer-offline`. `package.json`, `pnpm-lock.yaml`, `vercel.json` y `astro.config.mjs` no cambian (comprobado con el bloque del §0.2), tampoco en el PR 19.
+7. **Añadido al §9.2**, no pedido por el plan: la repetición de `hashload.mjs` ×20 y las pruebas de carga con ancla del punto 3.
 
 ### 13.4 No verificado y limitaciones
 
-(Navegadores, dispositivos, lectores de pantalla, *preview* de Vercel, producción…)
+- **Navegadores**: solo Chromium (Playwright, Linux). No se ha visto en Firefox ni en Safari. En concreto, la píldora del menú se forma con `animation-timeline: scroll()` y su versión sin soporte no se ha mirado. El arreglo del PR 19 depende del momento de `load` y del desplazamiento suave a la ancla, que pueden variar entre navegadores.
+- **Dispositivos y lectores de pantalla**: no hay dispositivos reales (320–1536 px son ventanas de Chromium) ni se ha probado con lectores de pantalla; solo axe-core (0 violaciones) y el recorrido con Tab.
+- **Vercel y producción**: al escribir este apartado no se había subido nada, así que no se había visto el *preview* ni la web publicada. La CSP solo se ha comprobado con `astro preview` local. Lighthouse es local, sin compresión ni CDN.
+- **Contraste**: lo mide `medir.mjs` sobre el fondo real renderizado; no se ha contrastado con una herramienta externa.
+- **Tiempos de entrada**: una pasada por estado (tolerancia ±0,15 s). La carga con ancla (§13.3) no se ha medido con red real: el retraso de imágenes y fuentes es simulado.
+- **CV**: no se ha abierto ni modificado; el enlace de «Ver CV» sigue donde estaba (§0.2, c).
 
 ### 13.5 Pendiente y decisiones del propietario
 
-(Vetos aplicados, dudas del §11 resueltas o abiertas, autorización de subida y fusión.)
+- **Vetos del §11**: ninguno aplicado; los 18 PR están tal como los describe el plan.
+- **Carga directa con ancla**: hecha en el PR 19 a petición del propietario (§13.3, punto 3).
+- **Subida y fusión**: el propietario las pidió para cuando todo estuviera verificado. Al escribir este apartado, las ramas solo estaban en la copia local del repositorio.
+- **Dudas abiertas del §11** (siguen abiertas; ninguna bloquea):
+  1. 375×667: la última acción queda en 680 de 667 px, como dice el plan.
+  2. `og:image` y 3. JSON-LD: sin tocar.
+  4. `HoverScale`: se mantiene (×1,02).
+  5. Lighthouse móvil 100 frente a 99: en esta ejecución no se dio el caso (§13.2).
+  6. Línea larga en Sobre mí: 2 párrafos siguen sobre 80 caracteres por línea a 1280 px (había 3); la variante con `max-w-xl` sigue sin probar.
+- **Observación visual** (sin decisión): a 768 px el enlace de GitHub queda solo en una segunda fila bajo las acciones del Hero. Ocurre igual en el prototipo B que eligió el propietario; no es una desviación del plan.
