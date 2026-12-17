@@ -93,7 +93,7 @@ function initTypewriters() {
   });
 }
 
-/** Aparición al hacer scroll de los bloques marcados con `data-fade-in`. */
+/** Aparición al hacer scroll de los bloques marcados con `data-fade-in` (una sola vez: no se ocultan al volver a subir). */
 function initFadeIns(gsap: Gsap) {
   document.querySelectorAll<HTMLElement>("[data-fade-in]").forEach((el) => {
     const y = Number(el.dataset.y) || 0;
@@ -114,7 +114,7 @@ function initFadeIns(gsap: Gsap) {
         scrollTrigger: {
           trigger: el,
           start: "top bottom-=100",
-          toggleActions: "play none none reverse",
+          once: true,
         },
       }
     );

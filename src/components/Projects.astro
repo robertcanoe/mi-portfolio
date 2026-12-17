@@ -51,7 +51,7 @@ const projects = PROJECTS.map((project) => {
 <div class="grid grid-cols-1 gap-8 md:grid-cols-2 mb-8">
   {
     projects.slice(0, 2).map(({ image, title, description, tags, href, demo, repo }, index) => (
-      <FadeIn y={50} duration={1} delay={index * 0.2}>
+      <FadeIn y={50} duration={0.6} delay={index * 0.1}>
         <HoverScale>
           <article class="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden shadow-md transition-all duration-300 bg-white dark:bg-gray-800 h-full flex flex-col">
             <a href={href} target="_blank" rel="noopener" class="block overflow-hidden">
@@ -118,7 +118,7 @@ const projects = PROJECTS.map((project) => {
 <div class="mt-12">
   {
     projects.slice(2, 3).map(({ image, title, description, tags, href, demo, repo }) => (
-      <FadeIn y={50} duration={1} delay={0.4}>
+      <FadeIn y={50} duration={0.6}>
         <HoverScale>
           <article class="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden shadow-lg transition-all duration-300 bg-white dark:bg-gray-800">
             <div class="md:flex">
