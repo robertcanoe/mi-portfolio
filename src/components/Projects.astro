@@ -48,15 +48,15 @@ const projects = PROJECTS.map((project) => {
 ---
 
 {/* Primeros dos proyectos en grid de 2 columnas */}
-<div class="grid grid-cols-1 gap-8 md:grid-cols-2 mb-8">
+<div class="grid grid-cols-1 gap-8 md:grid-cols-2">
   {
     projects.slice(0, 2).map(({ image, title, description, tags, href, demo, repo }, index) => (
-      <FadeIn y={50} duration={0.6} delay={index * 0.1}>
-        <HoverScale>
-          <article class="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden shadow-md transition-all duration-300 bg-white dark:bg-gray-800 h-full flex flex-col">
-            <a href={href} target="_blank" rel="noopener" class="block overflow-hidden">
+      <FadeIn y={50} duration={0.6} delay={index * 0.1} class="h-full">
+        <HoverScale class="h-full">
+          <article class="flex h-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
+            <a href={href} target="_blank" rel="noopener" class="flex aspect-video shrink-0 items-center justify-center bg-gray-100 p-4 focus-visible:outline-offset-[-6px] dark:bg-gray-800/60">
               <img
-                class="w-full h-48 object-cover transition-transform duration-300 hover:scale-105"
+                class="max-h-full max-w-full rounded-md shadow-sm ring-1 ring-gray-900/10 transition-transform duration-300 motion-safe:hover:scale-105 dark:ring-white/10"
                 src={image}
                 alt={`Captura de pantalla del proyecto ${title}`}
                 loading="lazy"
@@ -64,31 +64,29 @@ const projects = PROJECTS.map((project) => {
                 fetchpriority="low"
               />
             </a>
-            <div class="p-6 flex flex-col flex-1">
-              <h3 class="text-xl font-semibold mb-3">
-                <a href={href} target="_blank" rel="noopener" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-300">
+            <div class="flex flex-1 flex-col p-6">
+              <h3 class="text-xl font-semibold text-gray-900 dark:text-white">
+                <a href={href} target="_blank" rel="noopener" class="underline-offset-4 hover:underline">
                   {title}
                 </a>
               </h3>
-              <p class="text-gray-600 dark:text-gray-300 mb-4 leading-relaxed flex-1">{description}</p>
-              <div class="flex flex-wrap gap-2 mb-4">
+              <p class="mt-3 flex-1 leading-relaxed text-gray-600 dark:text-gray-300">{description}</p>
+              <div class="mt-4 flex flex-wrap gap-2">
                 {tags.map((tag) => (
-                  <span class="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full px-3 py-1 text-sm font-medium">
+                  <span class="rounded-md bg-gray-100 px-2.5 py-1 text-base font-medium text-gray-700 dark:bg-gray-800 dark:text-gray-300 sm:text-sm">
                     {tag}
                   </span>
                 ))}
               </div>
-              <div class="flex gap-4 mt-auto">
+              <div class="mt-6 flex flex-wrap gap-3">
                 {demo && (
                   <a
                     href={demo}
                     target="_blank"
                     rel="noopener"
-                    class="inline-flex items-center gap-1.5 text-sm bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg transition-colors"
+                    class="inline-flex h-11 items-center gap-2 rounded-md bg-blue-700 px-4 font-medium text-white transition-colors hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-700"
                   >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                    </svg>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
                     Ver demo
                   </a>
                 )}
@@ -97,11 +95,9 @@ const projects = PROJECTS.map((project) => {
                     href={repo}
                     target="_blank"
                     rel="noopener"
-                    class="inline-flex items-center gap-1.5 text-sm text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors border border-blue-300 dark:border-blue-600 px-3 py-1.5 rounded-lg"
+                    class="inline-flex h-11 items-center gap-2 rounded-md border border-gray-300 px-4 font-medium text-gray-900 transition-colors hover:bg-gray-50 dark:border-gray-700 dark:text-white dark:hover:bg-gray-800"
                   >
-                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                      <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
-                    </svg>
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" /></svg>
                     Código
                   </a>
                 )}
@@ -115,65 +111,59 @@ const projects = PROJECTS.map((project) => {
 </div>
 
 {/* Tercer proyecto destacado en ancho completo */}
-<div class="mt-12">
+<div class="mt-8">
   {
     projects.slice(2, 3).map(({ image, title, description, tags, href, demo, repo }) => (
       <FadeIn y={50} duration={0.6}>
         <HoverScale>
-          <article class="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden shadow-lg transition-all duration-300 bg-white dark:bg-gray-800">
-            <div class="md:flex">
-              <div class="md:w-1/2 md:h-[300px]">
-                <a href={href} target="_blank" rel="noopener" class="block h-full overflow-hidden">
-                  <img
-                    class="w-full h-64 md:h-full object-cover object-center transition-transform duration-300 hover:scale-105"
-                    src={image}
-                    alt={`Captura de pantalla del proyecto ${title}`}
-                    loading="lazy"
-                    decoding="async"
-                    fetchpriority="low"
-                  />
+          <article class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900 md:grid md:grid-cols-2">
+            <a href={href} target="_blank" rel="noopener" class="flex aspect-video shrink-0 items-center justify-center bg-gray-100 p-4 focus-visible:outline-offset-[-6px] dark:bg-gray-800/60 md:aspect-auto md:p-6">
+              <img
+                class="max-h-full max-w-full rounded-md shadow-sm ring-1 ring-gray-900/10 transition-transform duration-300 motion-safe:hover:scale-105 dark:ring-white/10"
+                src={image}
+                alt={`Captura de pantalla del proyecto ${title}`}
+                loading="lazy"
+                decoding="async"
+                fetchpriority="low"
+              />
+            </a>
+            <div class="flex flex-col justify-center p-6">
+              <h3 class="text-xl font-semibold text-gray-900 dark:text-white">
+                <a href={href} target="_blank" rel="noopener" class="underline-offset-4 hover:underline">
+                  {title}
                 </a>
+              </h3>
+              <p class="mt-3 leading-relaxed text-gray-600 dark:text-gray-300">{description}</p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                {tags.map((tag) => (
+                  <span class="rounded-md bg-gray-100 px-2.5 py-1 text-base font-medium text-gray-700 dark:bg-gray-800 dark:text-gray-300 sm:text-sm">
+                    {tag}
+                  </span>
+                ))}
               </div>
-              <div class="p-6 md:w-1/2 flex flex-col justify-center">
-                <h3 class="text-2xl font-semibold mb-4">
-                  <a href={href} target="_blank" rel="noopener" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-300">
-                    {title}
+              <div class="mt-6 flex flex-wrap gap-3">
+                {demo && (
+                  <a
+                    href={demo}
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex h-11 items-center gap-2 rounded-md bg-blue-700 px-4 font-medium text-white transition-colors hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-700"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                    Ver demo
                   </a>
-                </h3>
-                <p class="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">{description}</p>
-                <div class="flex flex-wrap gap-2 mb-6">
-                  {tags.map((tag) => (
-                    <span class="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full px-3 py-1 text-sm font-medium">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <div class="flex gap-4">
-                  {demo && (
-                    <a
-                      href={demo}
-                      target="_blank"
-                      rel="noopener"
-                      class="inline-flex items-center gap-1.5 text-sm bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors"
-                    >
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                      </svg>
-                      Ver demo
-                    </a>
-                  )}
-                  {repo && (
-                    <a
-                      href={repo}
-                      target="_blank"
-                      rel="noopener"
-                      class="inline-flex items-center gap-1.5 text-sm text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors border border-blue-300 dark:border-blue-600 px-4 py-2 rounded-lg"
-                    >
-                      <svg fill="currentColor" class="w-4 h-4" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.6 9.6 0 0 1 12 6.844a9.6 9.6 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2" clip-rule="evenodd"/></svg>
-                      Código
-                    </a>
-                  )}
-                </div>
+                )}
+                {repo && (
+                  <a
+                    href={repo}
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex h-11 items-center gap-2 rounded-md border border-gray-300 px-4 font-medium text-gray-900 transition-colors hover:bg-gray-50 dark:border-gray-700 dark:text-white dark:hover:bg-gray-800"
+                  >
+                    <svg fill="currentColor" class="w-4 h-4" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.6 9.6 0 0 1 12 6.844a9.6 9.6 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2" clip-rule="evenodd"/></svg>
+                    Código
+                  </a>
+                )}
               </div>
             </div>
           </article>

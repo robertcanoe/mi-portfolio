@@ -17,7 +17,7 @@ const SKILLS: Skill[] = [
   { name: "JavaScript", logo: "assets/logos/tech/javascript.svg" },
   { name: "C#", logo: "assets/logos/tech/csharp.svg" },
   { name: "MongoDB", logo: "assets/logos/tech/mongodb.svg" },
-  { name: "MySQL", logo: "assets/logos/tech/mysql.svg" },
+  { name: "MySQL", logo: "assets/logos/tech/mysql.svg", logoDark: "assets/logos/tech/mysql_dark.svg" },
   { name: "Node.js", logo: "assets/logos/tech/nodejs.svg" },
   { name: "Python", logo: "assets/logos/tech/python.svg" },
   { name: "Git", logo: "assets/logos/tech/git.svg" },
@@ -33,93 +33,98 @@ const SKILLS: Skill[] = [
 ---
 
 <article class="flex flex-col items-start gap-4">
-  <p class="text-gray-600 dark:text-gray-400">
-    ¡Hola! Soy <span class="font-semibold text-blue-600 dark:text-blue-400"
+  <p class="max-w-prose text-gray-600 dark:text-gray-400">
+    ¡Hola! Soy <span class="font-semibold text-gray-900 dark:text-white"
       >Roberto Cano Estévez</span
     >, de Córdoba. Actualmente trabajo como{" "}
-    <span class="font-semibold text-blue-600 dark:text-blue-400"
+    <span class="font-semibold text-gray-900 dark:text-white"
       >Ingeniero de Sistemas SCADA en Indra Group</span
     >, donde integro y desarrollo soluciones SCADA web para entornos industriales.
-    Finalicé el ciclo de <span class="underline"
+    Finalicé el ciclo de <span
       >Desarrollo de Aplicaciones Web (DAW) en IES Gran Capitán</span
     >{" "}
     y realicé prácticas en{" "}
-    <span class="font-semibold text-blue-600 dark:text-blue-400"
+    <span class="font-semibold text-gray-900 dark:text-white"
       >Deuser Indra Group y Deuser a Minsait Business</span
     >, en proyectos centrados en software industrial y desarrollo de aplicaciones.
   </p>
 
-  <p class="text-gray-600 dark:text-gray-400">
-    Trabajo con sistemas industriales (<span class="font-semibold text-blue-600 dark:text-blue-400"
+  <p class="max-w-prose text-gray-600 dark:text-gray-400">
+    Trabajo con sistemas industriales (<span class="font-semibold text-gray-900 dark:text-white"
       >SCADA, OPC UA, PLC y Siemens S7</span
     >), conectando necesidades de planta con soluciones de software mantenibles,
-    y lo complemento con desarrollo <span class="underline">Full-Stack</span> con
+    y lo complemento con desarrollo <span>Full-Stack</span> con
     Astro, React y TypeScript y con el ecosistema .NET cuando el proyecto lo requiere.
   </p>
 
-  <p class="text-gray-600 dark:text-gray-400">
+  <p class="max-w-prose text-gray-600 dark:text-gray-400">
     Me motiva crear productos útiles, aprender tecnologías nuevas y aportar valor
     al equipo. Busco seguir creciendo profesionalmente con proyectos exigentes y
     con impacto real.
   </p>
 </article>
 
-<div class="flex flex-col gap-4 mt-14 w-full">
-  <h3 class="text-lg font-semibold">Habilidades principales</h3>
-  <ul
-    class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 xl:grid-cols-6 gap-6 justify-items-center w-full"
-  >
-    {
-      SKILLS.map((skill) => (
-        <li class="flex flex-col items-center justify-center w-20 hover:scale-110 transition-transform">
-          {skill.logoDark ? (
-            <>
+<div class="mt-12 flex w-full flex-col gap-10">
+  <!-- Sección Industrial (primero: es el perfil profesional) -->
+  <div>
+    <h3 class="text-lg font-semibold sm:text-xl">Automatización Industrial</h3>
+    <div class="mt-4 flex flex-wrap gap-3">
+      {
+        [
+          "SCADA",
+          "OPC UA",
+          "PLC",
+          "Siemens S7",
+          "WinCC Unified",
+          "S7 Plus",
+          "MES",
+          "Automatización OT",
+          ".NET",
+          "Docker",
+        ].map((tech) => (
+          <span class="rounded-md border border-gray-300 bg-white px-3 py-1.5 text-base font-medium text-gray-800 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200">
+            {tech}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+
+  <div>
+    <h3 class="text-lg font-semibold sm:text-xl">Desarrollo web</h3>
+    <ul class="mt-4 grid grid-cols-3 gap-x-4 gap-y-6 sm:grid-cols-5">
+      {
+        SKILLS.map((skill) => (
+          <li class="flex flex-col items-center gap-2 transition-transform motion-safe:hover:scale-110">
+            {skill.logoDark ? (
+              <>
+                <img
+                  src={`/${skill.logo}`}
+                  alt=""
+                  class="h-10 w-10 object-contain dark:hidden"
+                  loading="lazy"
+                />
+                <img
+                  src={`/${skill.logoDark}`}
+                  alt=""
+                  class="hidden h-10 w-10 object-contain dark:block"
+                  loading="lazy"
+                />
+              </>
+            ) : (
               <img
                 src={`/${skill.logo}`}
                 alt=""
-                class="w-12 h-12 object-contain mb-1 dark:hidden"
+                class="h-10 w-10 object-contain"
                 loading="lazy"
               />
-              <img
-                src={`/${skill.logoDark}`}
-                alt=""
-                class="w-12 h-12 object-contain mb-1 hidden dark:block"
-                loading="lazy"
-              />
-            </>
-          ) : (
-            <img
-              src={`/${skill.logo}`}
-              alt=""
-              class="w-12 h-12 object-contain mb-1"
-              loading="lazy"
-            />
-          )}
-          <span class="text-xs text-center text-gray-700 dark:text-gray-200">
-            {skill.name}
-          </span>
-        </li>
-      ))
-    }
-  </ul>
-
-  <!-- Sección Industrial -->
-  <h3 class="text-lg font-semibold mt-6">Automatización Industrial</h3>
-  <div class="flex flex-wrap gap-3">
-    {
-      [
-        "SCADA",
-        "OPC UA",
-        "PLC",
-        "Siemens S7",
-        "Automatización OT",
-        ".NET",
-        "Docker",
-      ].map((tech) => (
-        <span class="bg-orange-100 dark:bg-orange-900/30 text-orange-800 dark:text-orange-300 border border-orange-300 dark:border-orange-700 rounded-full px-4 py-1.5 text-sm font-medium">
-          {tech}
-        </span>
-      ))
-    }
+            )}
+            <span class="text-center text-base text-gray-700 dark:text-gray-300 sm:text-sm">
+              {skill.name}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </div>
