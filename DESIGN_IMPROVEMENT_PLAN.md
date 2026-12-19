@@ -4244,7 +4244,7 @@ if __name__ == "__main__":
 
 ## 13. Resultados de la ejecución
 
-> Ejecución del plan tal como está escrito (PR 01–18, sin variantes opcionales y sin vetos) y, además, un PR 19 fuera del plan que corrige la carga con ancla (§13.3, punto 3), pedido por el propietario. Las secciones anteriores describen el plan **previo** a la ejecución y no se han modificado. Este apartado recoge el estado **antes de subir nada**: las ramas `design/00-plan` … `design/19-carga-por-ancla` y la de este apartado (`design/20-resultados`) estaban solo en la copia local del repositorio. Lo que ocurra después (subida, PR, fusión y producción) no está aquí.
+> Ejecución del plan tal como está escrito (PR 01–18, sin variantes opcionales y sin vetos) y, además, un PR 19 fuera del plan que corrige la carga con ancla (§13.3, punto 3), pedido por el propietario. Las secciones anteriores describen el plan **previo** a la ejecución y no se han modificado. Este apartado recoge el estado **antes de subir nada**: las ramas `design/00-plan` … `design/19-carga-por-ancla` y la de este apartado (`design/20-resultados`) estaban solo en la copia local del repositorio. Lo que ocurra después (subida, PR, fusión y producción) no está aquí, salvo el seguimiento del §13.6.
 
 ### 13.1 Ramas, commits y verificación
 
@@ -4346,7 +4346,7 @@ Notas:
 | Ídem, `#experiencia`, 375 px | 8 | 8 se paran 7–16 px antes de la sección | 8 correctas |
 | Imágenes retrasadas 1500 ms (`load` con el desplazamiento ya terminado), `#sobre-mi`, 1280 px | 12 | 12 correctas | 12 correctas |
 
-   - En las cargas normales, 11 de 270 fallan sin el arreglo (4,1 %) y 0 de 270 con él (Fisher bilateral, p ≈ 0,0009). Las pruebas con imágenes retrasadas 400 ms reproducen el caso de `load` con el desplazamiento en curso; con 1500 ms, `load` llega cuando ya terminó y no hay fallo en ninguno. El retraso de red es simulado. Con la fuente retrasada 1200 ms, la página termina con el scroll 48 px más abajo de la sección tanto con el arreglo como sin él (el diseño se acorta 48 px al cargarse la fuente, después del salto): es un efecto aparte, que no cambia el PR 19.
+   - En las cargas normales, 11 de 270 fallan sin el arreglo (4,1 %) y 0 de 270 con él (Fisher bilateral, p ≈ 0,0009). Las pruebas con imágenes retrasadas 400 ms reproducen el caso de `load` con el desplazamiento en curso; con 1500 ms, `load` llega cuando ya terminó y no hay fallo en ninguno. El retraso de red es simulado. Con la fuente retrasada 1200 ms, la página termina con el scroll 48 px más abajo de la sección tanto con el arreglo como sin él (el diseño se acorta 48 px al cargarse la fuente, después del salto): es un efecto aparte, que no cambia el PR 19 y que se corrigió después en el PR 21 (§13.6).
    - **Casos límite** (5 cargas por lado; el arreglo no cambia nada):
 
 | Caso (5 cargas por lado) | Estado 18 | Estado 19 |
@@ -4407,3 +4407,37 @@ Notas:
   5. Lighthouse móvil 100 frente a 99: en esta ejecución no se dio el caso (§13.2).
   6. Línea larga en Sobre mí: 2 párrafos siguen sobre 80 caracteres por línea a 1280 px (había 3); la variante con `max-w-xl` sigue sin probar.
 - **Observación visual** (sin decisión): a 768 px el enlace de GitHub queda solo en una segunda fila bajo las acciones del Hero. Ocurre igual en el prototipo B que eligió el propietario; no es una desviación del plan.
+
+### 13.6 Seguimiento tras la fusión: desfase de 48 px y título bajo el menú (PR 21)
+
+Con los 21 PR fusionados en `main` y publicados, la comprobación en producción (red real, Chromium) encontró que al entrar por `/#sobre-mi` o `/#proyectos` a 1280 px la página queda 48 px por debajo del inicio de la sección: 39 de 40 cargas en `#sobre-mi` y 19 de 20 en `#proyectos`; `#experiencia` a 1280 px (20 cargas) y `#sobre-mi` a 375 px (20) salieron bien. Es el efecto que el §13.3 había visto con la fuente retrasada y dejó como «aparte». Además, el título de la sección queda bajo el menú fijo (que llega a 62 px), igual que antes del rediseño. Se corrige en el PR 21 (`design/21-ancla-sin-desfase`), que solo toca `src/layouts/Layout.astro`:
+
+1. **Salto inicial instantáneo.** Con ancla en la dirección, el script del `<head>` pone `scroll-behavior: auto` en `<html>` y lo quita un fotograma después de `load`; el desplazamiento suave del CSS vuelve para los clics del menú. Causa observada: la fuente llega después de que el navegador empiece el desplazamiento suave a la ancla y, al cambiarla, el contenido de encima se acorta (la sección sube 48 px); en las pruebas, un desplazamiento suave ya iniciado no se reajusta y uno instantáneo sí.
+2. **Margen de desplazamiento.** `scroll-padding-top: 5rem` (el menú llega a 62 px) y `scroll-padding-bottom: 1rem`. El de arriba deja la sección, o el elemento enfocado, por debajo del menú: el título queda a unos 80 px del borde al llegar por ancla o por un clic del menú. El de abajo evita que el anillo de foco (2 px más 3 px de separación) quede cortado por el borde inferior: con solo el de arriba, tres botones de las tarjetas de proyectos quedaban con su borde inferior en el de la ventana al tabular a 1280 px (cifra de `foco.mjs`: 2,08 → 1,32 y mínimo 1,58 → 1,29).
+
+**Resultados** (Chromium; A = `main` tras la fusión, B = PR 21; A y B alternadas en contextos nuevos sin caché; retraso de fuente e imágenes simulado). Correcta: la sección queda a su `scroll-padding-top` del borde superior (±2 px) o en el máximo desplazamiento.
+
+| Prueba | Cargas por lado | A: `main` fusionado | B: con el cambio |
+|---|---|---|---|
+| Sin retrasos, `#sobre-mi`, 1280 px | 20 | 20 correctas | 20 correctas |
+| Fuente +250 ms, `#sobre-mi`, 1280 px | 10 | 0 correctas, 10 desplazadas (desviación 48 px) | 10 correctas |
+| Fuente +250 ms, `#proyectos`, 1280 px | 10 | 0 correctas, 10 desplazadas (desviación 48 px) | 10 correctas |
+| Fuente +250 ms, `#experiencia`, 1280 px | 10 | 10 correctas | 10 correctas |
+| Fuente +1200 ms, `#sobre-mi`, 1280 px | 6 | 0 correctas, 6 desplazadas (desviación 48 px) | 6 correctas |
+| Fuente +250 ms e imágenes +400 ms, `#sobre-mi`, 1280 px | 10 | 0 correctas, 10 desplazadas (desviación 48 px) | 10 correctas |
+| Imágenes +1500 ms, `#sobre-mi`, 1280 px | 6 | 6 correctas | 6 correctas |
+| Fuente +250 ms, `#sobre-mi`, 375 px | 10 | 10 correctas | 10 correctas |
+| Fuente +250 ms, `#proyectos`, 375 px | 10 | 10 correctas | 10 correctas |
+| Fuente +250 ms, `#experiencia`, 375 px | 10 | 10 correctas | 10 correctas |
+| Movimiento reducido, fuente +250 ms, `#sobre-mi`, 1280 px | 8 | 8 correctas | 8 correctas |
+| Movimiento reducido, fuente +250 ms, `#proyectos`, 1280 px | 8 | 8 correctas | 8 correctas |
+
+B acierta 118 de 118 cargas; A acierta 82 de 118, y sus 36 fallos son todos «48 px más abajo».
+
+- **Menú.** Clic en cada enlace, entrando con o sin ancla, a 1280 y 375 px: el desplazamiento sigue siendo suave (en B, de 18 a 66 posiciones intermedias por clic, como en A), acaba en su sitio y con movimiento reducido es instantáneo. El título de la sección queda a 80 px del borde (en A, a 0 px, bajo el menú).
+- **Recarga y «atrás» con ancla en la dirección.** En B el navegador recupera siempre la posición guardada (sin retrasos: 20 de 20 recargas y 20 de 20 «atrás»; con la fuente +250 ms: 10 de 10 y 10 de 10). En A, unas veces la recupera y otras va a la ancla (9 de 20 y 7 de 20; con la fuente +250 ms, 6 de 10 y 4 de 10).
+- **Casos límite** (5 cargas por lado: sin ancla, `#nope`, `#%E0%A4%A`, `#` y `#sobre%20mi`): iguales en A y B (`y` 0, animaciones listas 5/5, sin errores). Con movimiento reducido, `#sobre-mi` y `#experiencia` llegan a su sitio en las dos (B: 3086 y 494; A: 3166 y 574).
+- **Teclado.** Con Mayús+Tab a 1280 px, 0 de 19 paradas quedan tapadas por el menú (en A, 1: el botón «Ver demo» de una tarjeta). Con Tab, `foco.mjs` da los mismos valores que en el estado 19 a 1280 px (claro y oscuro) y mejora dos filas a 375 px (LinkedIn y GitHub, 1,31 y 1,34 → 2,08; mínimo 1,31 → 1,57).
+- **Lo demás, sin cambios.** `check.mjs` (10 escenarios): 0 incidencias, 0 violaciones de axe y 0 de CSP; zonas idénticas (0 píxeles); `hashload.mjs`: 0 de 13 bloques ocultos tras subir; entrada del Hero y CLS iguales; peso con gzip -9: JS igual, CSS +13 B y HTML +176 B. Lighthouse local (3 pasadas por perfil, A y B en la misma sesión): iguales (móvil 99/100/100/100 y escritorio 100/100/100/100 en las dos).
+- **Contrapartida.** Con ancla en la dirección, hasta que la página termina de cargar los clics del menú saltan en lugar de deslizarse. El ajuste del PR 19 (`autoRefreshEvents`) no se ha tocado.
+- **No verificado.** Firefox y Safari (el desplazamiento suave a la ancla y el momento de `load` pueden variar), dispositivos reales y red real después del cambio: las pruebas de arriba usan retrasos simulados.
