@@ -12,7 +12,7 @@ Sitio personal de una sola página ([robertcanoe.dev](https://robertcanoe.dev)):
 
 ## Requisitos
 
-- **Node.js ≥ 22.23.4** (lo exige Astro 7).
+- **Node.js 24 LTS** (Astro 7 exige ≥ 22.23.4, pero Node 22 deja de recibir parches de seguridad el 30-04-2027). En Vercel, la versión se elige en los ajustes del proyecto (*Node.js Version*).
 - **pnpm 10.28.0**, fijado en el campo `packageManager` de `package.json`. Con Corepack (`corepack enable`) se usa esa versión automáticamente.
 
 ## Comandos
