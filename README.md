@@ -79,9 +79,11 @@ El HTML ya contiene todo el contenido: sin JavaScript, con `prefers-reduced-moti
 
 ## Seguridad
 
-- **CSP** mediante `<meta>` generado por Astro (`security.csp` en `astro.config.mjs`): solo recursos propios, sin `unsafe-inline`. Si se añade un recurso externo (analítica, fuentes, vídeo…) hay que ampliar las directivas o el navegador lo bloqueará.
-- **Cabeceras** (`vercel.json`): `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` y caché inmutable para `/_astro/*`.
-- **Dependabot** (`.github/dependabot.yml`): una actualización semanal agrupada, sin saltos de versión mayor.
+- **CSP** mediante `<meta>` generado por Astro (`security.csp` en `astro.config.mjs`): solo recursos propios, sin `unsafe-inline`. Si se añade un recurso externo (analítica, fuentes, vídeo…) hay que ampliar las directivas o el navegador lo bloqueará. Al ir en `<meta>`, solo protege lo que viene detrás en el `<head>` (lo anterior es estático y el JSON-LD se escapa) y no admite `frame-ancestors`, que cubre `X-Frame-Options`.
+- **Cabeceras** (`vercel.json`): `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`, caché inmutable para `/_astro/*` y, para el CV (`/assets/docs/*`), revalidación en cada descarga y `X-Robots-Tag: noindex`. El resto de `/assets/*` lo cachea Vercel un año como inmutable: si sustituyes una imagen, cámbiale también el nombre.
+- **Dependabot** (`.github/dependabot.yml`): una actualización semanal agrupada, sin saltos de versión mayor; las actualizaciones de seguridad no se ven afectadas.
+- **Secretos**: el proyecto no usa variables de entorno. `.gitignore` excluye cualquier `.env*` salvo `.env.example` (que no debe llevar valores reales) y `.dockerignore` los deja todos fuera de la imagen.
+- **Avisos de seguridad**: ver `SECURITY.md`.
 
 ## Auditoría
 
