@@ -121,7 +121,8 @@ const schema = {
     <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <meta name="generator" content={Astro.generator} />
-    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    {/* "<" se escapa para que un "</script>" en un dato no cierre el bloque: la CSP va más abajo y no lo cubriría. */}
+    <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, "\\u003c")} />
     <title>{title}</title>
     <script>
       import "../scripts/animations";
