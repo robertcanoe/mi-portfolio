@@ -31,7 +31,7 @@ docker compose up --build        # http://localhost:4321
 docker compose up --build -V     # tras cambiar dependencias (renueva el volumen de node_modules)
 ```
 
-El código fuente se monta en el contenedor, así que los cambios se recargan al guardar. `node_modules` es el del contenedor.
+El código fuente se monta en el contenedor, así que los cambios se recargan al guardar. `node_modules` es el del contenedor. El puerto se publica solo en `127.0.0.1`: el servidor de desarrollo no es accesible desde otros equipos de la red (en Linux hace falta Docker Engine 28.3.3 o posterior: las versiones anteriores podían dejar que otros equipos de la red llegaran igualmente). Para probar desde el móvil, usa `pnpm dev --host` sin Docker y solo en una red de confianza.
 
 ## Estructura
 
