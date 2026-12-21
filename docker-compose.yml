@@ -4,7 +4,8 @@ services:
       context: .
       dockerfile: dockerfile
     ports:
-      - "4321:4321"
+      # Solo en este equipo (127.0.0.1): el servidor de desarrollo no queda expuesto a la red local.
+      - "127.0.0.1:4321:4321"
     volumes:
       # Código fuente y configuración en caliente...
       - .:/app
