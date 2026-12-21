@@ -1,6 +1,6 @@
 # Entorno de desarrollo del portfolio (Astro dev server).
-# Astro 7 exige Node >= 22.23.4.
-FROM node:22-slim
+# Astro 7 exige Node >= 22.23.4. Node 24 (LTS) recibe parches hasta el 30-04-2028; Node 22, solo hasta el 30-04-2027.
+FROM node:24-slim
 
 # La versión de pnpm sale del campo "packageManager" de package.json (Corepack).
 RUN corepack enable
