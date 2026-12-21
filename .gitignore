@@ -16,9 +16,10 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# environment variables
+# environment variables (Astro/Vite leen .env, .env.local, .env.[modo] y .env.[modo].local)
 .env
-.env.production
+.env.*
+!.env.example
 
 # macOS-specific files
 .DS_Store
