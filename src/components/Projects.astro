@@ -30,6 +30,20 @@ const PROJECTS: Project[] = [
     demo: "https://robertcanoe.github.io/escape-terminal/"
   },
   {
+    title: "FactuDesk",
+    description: "Programa de facturación de escritorio, de uso propio: facturas, presupuestos, cobros y registro VERI*FACTU para un autónomo, todo en local. En pruebas, aún sin validar con la Agencia Tributaria.",
+    repo: "https://github.com/robertcanoe/FactuDesk",
+    image: "/assets/images/projects/img_project4.webp",
+    tags: ["C#", ".NET", "Avalonia", "SQLite"]
+  },
+  {
+    title: "OBD CarScan",
+    description: "Diagnóstico de un BMW 320d E90 desde Linux, solo en modo lectura: averías explicadas en español, datos del motor en vivo y mantenimiento. Probado con simulador, pendiente de probar en el coche.",
+    repo: "https://github.com/robertcanoe/obd-carscan",
+    image: "/assets/images/projects/img_project5.webp",
+    tags: ["C#", ".NET", "React", "TypeScript"]
+  },
+  {
     title: "Museo Etnológico Web",
     description: "Sitio web oficial del Museo Etnológico de Almodóvar del Río: responsive, con galería de la colección, reseñas de visitantes e información de visita y contacto.",
     repo: "https://github.com/robertcanoe/museo-etnologico-web",
@@ -47,14 +61,14 @@ const projects = PROJECTS.map((project) => {
 })
 ---
 
-{/* Primeros dos proyectos en grid de 2 columnas */}
+{/* Todos menos el último, en rejilla de 2 columnas */}
 <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
   {
-    projects.slice(0, 2).map(({ image, title, description, tags, href, demo, repo }, index) => (
-      <FadeIn y={50} duration={0.6} delay={index * 0.1} class="h-full">
+    projects.slice(0, -1).map(({ image, title, description, tags, href, demo, repo }, index) => (
+      <FadeIn y={50} duration={0.6} delay={(index % 2) * 0.1} class="h-full">
         <HoverScale class="h-full">
           <article class="flex h-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
-            <a href={href} target="_blank" rel="noopener" class="flex aspect-video shrink-0 items-center justify-center bg-gray-100 p-4 focus-visible:outline-offset-[-6px] dark:bg-gray-800/60">
+            <a href={href} target="_blank" rel="noopener" class="flex aspect-video min-h-0 shrink-0 items-center justify-center bg-gray-100 p-4 focus-visible:outline-offset-[-6px] dark:bg-gray-800/60">
               <img
                 class="max-h-full max-w-full rounded-md shadow-sm ring-1 ring-gray-900/10 transition-transform duration-300 motion-safe:hover:scale-105 dark:ring-white/10"
                 src={image}
@@ -110,10 +124,10 @@ const projects = PROJECTS.map((project) => {
   }
 </div>
 
-{/* Tercer proyecto destacado en ancho completo */}
+{/* El último, destacado en ancho completo */}
 <div class="mt-8">
   {
-    projects.slice(2, 3).map(({ image, title, description, tags, href, demo, repo }) => (
+    projects.slice(-1).map(({ image, title, description, tags, href, demo, repo }) => (
       <FadeIn y={50} duration={0.6}>
         <HoverScale>
           <article class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900 md:grid md:grid-cols-2">
