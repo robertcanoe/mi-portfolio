@@ -15,25 +15,10 @@ interface Project {
 
 const PROJECTS: Project[] = [
   {
-    title: "BrewScada",
-    description: "Aplicación SCADA para la gestión automatizada de la producción de cerveza en una planta cervecera. Monitorización y control de procesos en tiempo real.",
-    repo: "https://github.com/robertcanoe/BrewScada",
-    image: "/assets/images/projects/img_project1.webp",
-    tags: ["C#", ".NET", "MongoDB", "WinForms"]
-  },
-  {
-    title: "Escape de la Terminal",
-    description: "Juego educativo tipo escape room para aprender comandos de Linux de forma inmersiva, directamente desde la línea de comandos.",
-    repo: "https://github.com/robertcanoe/escape-terminal",
-    image: "/assets/images/projects/img_project2.webp",
-    tags: ["HTML", "CSS", "JavaScript"],
-    demo: "https://robertcanoe.github.io/escape-terminal/"
-  },
-  {
     title: "FactuDesk",
     description: "Programa de facturación de escritorio, de uso propio: facturas, presupuestos, cobros y registro VERI*FACTU para un autónomo. Con app de Android para consultar facturas y apuntar cobros.",
     repo: "https://github.com/robertcanoe/FactuDesk",
-    image: "/assets/images/projects/img_project4.webp",
+    image: "/assets/images/projects/img_project4b.webp",
     tags: ["C#", ".NET", "Avalonia", "SQLite", "Kotlin"]
   },
   {
@@ -51,6 +36,21 @@ const PROJECTS: Project[] = [
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     demo: "https://museoetnologico.es"
   },
+  {
+    title: "Escape de la Terminal",
+    description: "Juego educativo tipo escape room para aprender comandos de Linux de forma inmersiva, directamente desde la línea de comandos.",
+    repo: "https://github.com/robertcanoe/escape-terminal",
+    image: "/assets/images/projects/img_project2.webp",
+    tags: ["HTML", "CSS", "JavaScript"],
+    demo: "https://robertcanoe.github.io/escape-terminal/"
+  },
+  {
+    title: "BrewScada",
+    description: "Aplicación SCADA para la gestión automatizada de la producción de cerveza en una planta cervecera. Monitorización y control de procesos en tiempo real.",
+    repo: "https://github.com/robertcanoe/BrewScada",
+    image: "/assets/images/projects/img_project1.webp",
+    tags: ["C#", ".NET", "MongoDB", "WinForms"]
+  },
 ]
 
 // Enlace principal de la tarjeta (imagen y título): la demo si existe y, si no, el repositorio.
@@ -61,10 +61,73 @@ const projects = PROJECTS.map((project) => {
 })
 ---
 
-{/* Todos menos el último, en rejilla de 2 columnas */}
-<div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+{/* El primero, destacado a todo el ancho */}
+<div>
   {
-    projects.slice(0, -1).map(({ image, title, description, tags, href, demo, repo }, index) => (
+    projects.slice(0, 1).map(({ image, title, description, tags, href, demo, repo }) => (
+      <FadeIn y={50} duration={0.6}>
+        <HoverScale>
+          <article class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900 md:grid md:grid-cols-2">
+            <a href={href} target="_blank" rel="noopener" class="flex aspect-video min-h-0 shrink-0 items-center justify-center bg-gray-100 p-4 focus-visible:outline-offset-[-6px] dark:bg-gray-800/60 md:aspect-auto md:p-6">
+              <img
+                class="max-h-full max-w-full rounded-md shadow-sm ring-1 ring-gray-900/10 transition-transform duration-300 motion-safe:hover:scale-105 dark:ring-white/10"
+                src={image}
+                alt={`Captura de pantalla del proyecto ${title}`}
+                loading="lazy"
+                decoding="async"
+                fetchpriority="low"
+              />
+            </a>
+            <div class="flex flex-col justify-center p-6">
+              <h3 class="text-xl font-semibold text-gray-900 dark:text-white">
+                <a href={href} target="_blank" rel="noopener" class="underline-offset-4 hover:underline">
+                  {title}
+                </a>
+              </h3>
+              <p class="mt-3 leading-relaxed text-gray-600 dark:text-gray-300">{description}</p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                {tags.map((tag) => (
+                  <span class="rounded-md bg-gray-100 px-2.5 py-1 text-base font-medium text-gray-700 dark:bg-gray-800 dark:text-gray-300 sm:text-sm">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <div class="mt-6 flex flex-wrap gap-3">
+                {demo && (
+                  <a
+                    href={demo}
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex h-11 items-center gap-2 rounded-md bg-blue-700 px-4 font-medium text-white transition-colors hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-700"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                    Ver demo
+                  </a>
+                )}
+                {repo && (
+                  <a
+                    href={repo}
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex h-11 items-center gap-2 rounded-md border border-gray-300 px-4 font-medium text-gray-900 transition-colors hover:bg-gray-50 dark:border-gray-700 dark:text-white dark:hover:bg-gray-800"
+                  >
+                    <svg fill="currentColor" class="w-4 h-4" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.6 9.6 0 0 1 12 6.844a9.6 9.6 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2" clip-rule="evenodd"/></svg>
+                    Código
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        </HoverScale>
+      </FadeIn>
+    ))
+  }
+</div>
+
+{/* El resto, en rejilla de 2 columnas */}
+<div class="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
+  {
+    projects.slice(1).map(({ image, title, description, tags, href, demo, repo }, index) => (
       <FadeIn y={50} duration={0.6} delay={(index % 2) * 0.1} class="h-full">
         <HoverScale class="h-full">
           <article class="flex h-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
@@ -112,69 +175,6 @@ const projects = PROJECTS.map((project) => {
                     class="inline-flex h-11 items-center gap-2 rounded-md border border-gray-300 px-4 font-medium text-gray-900 transition-colors hover:bg-gray-50 dark:border-gray-700 dark:text-white dark:hover:bg-gray-800"
                   >
                     <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" /></svg>
-                    Código
-                  </a>
-                )}
-              </div>
-            </div>
-          </article>
-        </HoverScale>
-      </FadeIn>
-    ))
-  }
-</div>
-
-{/* El último, destacado en ancho completo */}
-<div class="mt-8">
-  {
-    projects.slice(-1).map(({ image, title, description, tags, href, demo, repo }) => (
-      <FadeIn y={50} duration={0.6}>
-        <HoverScale>
-          <article class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900 md:grid md:grid-cols-2">
-            <a href={href} target="_blank" rel="noopener" class="flex aspect-video shrink-0 items-center justify-center bg-gray-100 p-4 focus-visible:outline-offset-[-6px] dark:bg-gray-800/60 md:aspect-auto md:p-6">
-              <img
-                class="max-h-full max-w-full rounded-md shadow-sm ring-1 ring-gray-900/10 transition-transform duration-300 motion-safe:hover:scale-105 dark:ring-white/10"
-                src={image}
-                alt={`Captura de pantalla del proyecto ${title}`}
-                loading="lazy"
-                decoding="async"
-                fetchpriority="low"
-              />
-            </a>
-            <div class="flex flex-col justify-center p-6">
-              <h3 class="text-xl font-semibold text-gray-900 dark:text-white">
-                <a href={href} target="_blank" rel="noopener" class="underline-offset-4 hover:underline">
-                  {title}
-                </a>
-              </h3>
-              <p class="mt-3 leading-relaxed text-gray-600 dark:text-gray-300">{description}</p>
-              <div class="mt-4 flex flex-wrap gap-2">
-                {tags.map((tag) => (
-                  <span class="rounded-md bg-gray-100 px-2.5 py-1 text-base font-medium text-gray-700 dark:bg-gray-800 dark:text-gray-300 sm:text-sm">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <div class="mt-6 flex flex-wrap gap-3">
-                {demo && (
-                  <a
-                    href={demo}
-                    target="_blank"
-                    rel="noopener"
-                    class="inline-flex h-11 items-center gap-2 rounded-md bg-blue-700 px-4 font-medium text-white transition-colors hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-700"
-                  >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
-                    Ver demo
-                  </a>
-                )}
-                {repo && (
-                  <a
-                    href={repo}
-                    target="_blank"
-                    rel="noopener"
-                    class="inline-flex h-11 items-center gap-2 rounded-md border border-gray-300 px-4 font-medium text-gray-900 transition-colors hover:bg-gray-50 dark:border-gray-700 dark:text-white dark:hover:bg-gray-800"
-                  >
-                    <svg fill="currentColor" class="w-4 h-4" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.6 9.6 0 0 1 12 6.844a9.6 9.6 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2" clip-rule="evenodd"/></svg>
                     Código
                   </a>
                 )}
