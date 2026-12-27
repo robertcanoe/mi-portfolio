@@ -7,7 +7,9 @@ interface Project {
   description: string
   image: string
   tags: string[]
-  /** Sitio publicado. Si no existe, no se muestra el botón "Ver demo". */
+  /** Sitio en producción: el botón dice "Ver web". */
+  web?: string
+  /** Demo publicada: el botón dice "Ver demo". Sin web ni demo, solo sale "Código". */
   demo?: string
   /** Repositorio del código. */
   repo?: string
@@ -30,11 +32,11 @@ const PROJECTS: Project[] = [
   },
   {
     title: "Museo Etnológico Web",
-    description: "Sitio web oficial del Museo Etnológico de Almodóvar del Río: responsive, con galería de la colección, reseñas de visitantes e información de visita y contacto.",
+    description: "Sitio web oficial del Museo Etnológico de Almodóvar del Río, en producción con dominio propio: responsive, con galería de la colección, reseñas de visitantes e información de visita y contacto.",
     repo: "https://github.com/robertcanoe/museo-etnologico-web",
     image: "/assets/images/projects/img_project3.webp",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    demo: "https://museoetnologico.es"
+    web: "https://museoetnologico.es"
   },
   {
     title: "Escape de la Terminal",
@@ -53,18 +55,19 @@ const PROJECTS: Project[] = [
   },
 ]
 
-// Enlace principal de la tarjeta (imagen y título): la demo si existe y, si no, el repositorio.
+// Enlace principal de la tarjeta (imagen y título): la web o la demo si existen y, si no, el repositorio.
 const projects = PROJECTS.map((project) => {
-  const href = project.demo ?? project.repo
-  if (!href) throw new Error(`El proyecto "${project.title}" necesita una demo o un repositorio`)
-  return { ...project, href }
+  const site = project.web ?? project.demo
+  const href = site ?? project.repo
+  if (!href) throw new Error(`El proyecto "${project.title}" necesita una web, una demo o un repositorio`)
+  return { ...project, href, site, siteLabel: project.web ? "Ver web" : "Ver demo" }
 })
 ---
 
 {/* El primero, destacado a todo el ancho */}
 <div>
   {
-    projects.slice(0, 1).map(({ image, title, description, tags, href, demo, repo }) => (
+    projects.slice(0, 1).map(({ image, title, description, tags, href, site, siteLabel, repo }) => (
       <FadeIn y={50} duration={0.6}>
         <HoverScale>
           <article class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900 md:grid md:grid-cols-2">
@@ -93,15 +96,15 @@ const projects = PROJECTS.map((project) => {
                 ))}
               </div>
               <div class="mt-6 flex flex-wrap gap-3">
-                {demo && (
+                {site && (
                   <a
-                    href={demo}
+                    href={site}
                     target="_blank"
                     rel="noopener"
                     class="inline-flex h-11 items-center gap-2 rounded-md bg-blue-700 px-4 font-medium text-white transition-colors hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-700"
                   >
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
-                    Ver demo
+                    {siteLabel}
                   </a>
                 )}
                 {repo && (
@@ -127,7 +130,7 @@ const projects = PROJECTS.map((project) => {
 {/* El resto, en rejilla de 2 columnas */}
 <div class="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
   {
-    projects.slice(1).map(({ image, title, description, tags, href, demo, repo }, index) => (
+    projects.slice(1).map(({ image, title, description, tags, href, site, siteLabel, repo }, index) => (
       <FadeIn y={50} duration={0.6} delay={(index % 2) * 0.1} class="h-full">
         <HoverScale class="h-full">
           <article class="flex h-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
@@ -156,15 +159,15 @@ const projects = PROJECTS.map((project) => {
                 ))}
               </div>
               <div class="mt-6 flex flex-wrap gap-3">
-                {demo && (
+                {site && (
                   <a
-                    href={demo}
+                    href={site}
                     target="_blank"
                     rel="noopener"
                     class="inline-flex h-11 items-center gap-2 rounded-md bg-blue-700 px-4 font-medium text-white transition-colors hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-700"
                   >
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
-                    Ver demo
+                    {siteLabel}
                   </a>
                 )}
                 {repo && (

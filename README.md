@@ -53,7 +53,7 @@ scripts/og-image.html    plantilla de la imagen para redes sociales
 | --- | --- |
 | Título, subtítulo, descripción y enlaces de la portada | `src/components/Hero.astro` |
 | Experiencia y formación | `src/components/Experience.astro` (lista `EXPERIENCE`) |
-| Proyectos (`demo` solo si hay sitio publicado; `repo` para el código; el primero de la lista sale a todo el ancho) | `src/components/Projects.astro` (lista `PROJECTS`) |
+| Proyectos (`web` para un sitio en producción, `demo` para una demo y `repo` para el código; el primero de la lista sale a todo el ancho) | `src/components/Projects.astro` (lista `PROJECTS`) |
 | Texto "Sobre mí" y habilidades | `src/components/AboutMe.astro` (lista `SKILLS`) |
 | Título, descripción, JSON-LD y metadatos sociales | `src/pages/index.astro` y `src/layouts/Layout.astro` |
 | Fecha de última modificación del sitemap | `src/pages/sitemap.xml.ts` (`lastmod`) |
