@@ -50,3 +50,5 @@ Se abre en <http://localhost:4321>. También se puede usar [con Docker](docs/des
 | [Historial de versiones](CHANGELOG.md) | [Informes](docs/README.md#informes) |
 
 ¿Has visto un fallo de seguridad? [Así se avisa](SECURITY.md). Los logotipos de las tecnologías son de sus dueños, y la tipografía, [Onest](https://fontsource.org/fonts/onest), tiene licencia SIL Open Font License.
+
+**Sin licencia:** todos los derechos reservados. El código se puede leer, pero no reutilizar.
