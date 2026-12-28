@@ -8,6 +8,16 @@ Cada versión lleva tres números, como **2.1.0**:
 
 Los números anteriores a la 2.1.0 se han puesto después, a partir del historial de cambios.
 
+## 2.3.0 · 28 de diciembre de 2026
+
+Nuevo:
+
+- **BrewScada** vuelve a los proyectos con su versión 2, rehecha de arriba abajo: un simulador de una planta cervecera al estilo de una sala de control.
+
+Mejoras:
+
+- Con un número par de proyectos, el último también ocupa todo el ancho, y no queda ningún hueco.
+
 ## 2.2.0 · 28 de diciembre de 2026
 
 Nuevo:
