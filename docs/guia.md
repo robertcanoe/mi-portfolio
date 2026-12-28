@@ -25,9 +25,9 @@ Una cronología, de lo más reciente a lo más antiguo. El puesto actual lleva e
 
 ## Proyectos
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="capturas/proyectos-dark.webp"><img src="capturas/proyectos-light.webp" width="640" alt="Tarjetas de los proyectos, con su captura, sus tecnologías y sus botones"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="capturas/proyectos-dark.webp"><img src="capturas/proyectos-light.webp" width="640" alt="Tarjetas de los proyectos, con su portada, sus tecnologías y sus botones"></picture>
 
-El primero ocupa todo el ancho. Cada tarjeta lleva una captura, una descripción, las tecnologías y los botones: **Código** y, si el proyecto está publicado, **Ver web** (o **Jugar**, en Escape Terminal).
+El primero ocupa todo el ancho. Cada tarjeta lleva la portada del proyecto, que cambia con el tema, una descripción, las tecnologías y los botones: **Código** y, si el proyecto está publicado, **Ver web** (o **Jugar**, en Escape Terminal).
 
 ## Sobre mí
 

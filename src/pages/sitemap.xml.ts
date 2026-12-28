@@ -5,7 +5,7 @@ const pages = [
     path: "/",
     changefreq: "monthly",
     priority: "1.0",
-    lastmod: "2026-12-27"
+    lastmod: "2026-12-28"
   }
 ]
 
