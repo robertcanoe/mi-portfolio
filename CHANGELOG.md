@@ -8,6 +8,18 @@ Cada versión lleva tres números, como **2.1.0**:
 
 Los números anteriores a la 2.1.0 se han puesto después, a partir del historial de cambios.
 
+## 2.2.0 · 28 de diciembre de 2026
+
+Nuevo:
+
+- **Dock**, una app para iPhone, es el primero de los proyectos.
+
+Mejoras:
+
+- Cada proyecto lleva su portada, en claro y en oscuro, en lugar de una captura suelta. La del museo enseña ya el diseño actual de su web.
+- La descripción de Escape Terminal cuenta de qué va el juego.
+- BrewScada sale de la lista.
+
 ## 2.1.0 · 28 de diciembre de 2026
 
 Nuevo:

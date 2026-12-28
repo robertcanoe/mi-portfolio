@@ -5,7 +5,11 @@ import HoverScale from './animations/HoverScale.astro';
 interface Project {
   title: string
   description: string
+  /** Portada en claro y en oscuro, con proporción 16:9. */
   image: string
+  imageDark: string
+  /** Qué se ve en la portada, para quien no puede verla. */
+  alt: string
   tags: string[]
   /** Sitio publicado. Si no existe, solo sale el botón "Código". */
   web?: string
@@ -17,42 +21,52 @@ interface Project {
 
 const PROJECTS: Project[] = [
   {
+    title: "Dock",
+    description: "App para iPhone que reúne la batería y las actualizaciones de tus dispositivos y el control de las luces, los aires y el timbre de casa. Hecha en SwiftUI, sin cuentas, sin anuncios y sin dependencias.",
+    repo: "https://github.com/robertcanoe/Dock",
+    image: "/assets/images/projects/img_dock-light.webp",
+    imageDark: "/assets/images/projects/img_dock-dark.webp",
+    alt: "Dock: tus dispositivos y tu casa, en una sola app. Tres iPhone con la biblioteca, los aparatos de casa y la ficha de una luz",
+    tags: ["Swift", "SwiftUI", "iOS", "Bluetooth"]
+  },
+  {
     title: "FactuDesk",
     description: "Programa de facturación de escritorio, de uso propio: facturas, presupuestos, cobros y registro VERI*FACTU para un autónomo. Con app de Android para consultar facturas y apuntar cobros.",
     repo: "https://github.com/robertcanoe/FactuDesk",
-    image: "/assets/images/projects/img_project4b.webp",
+    image: "/assets/images/projects/img_factudesk-light.webp",
+    imageDark: "/assets/images/projects/img_factudesk-dark.webp",
+    alt: "FactuDesk: facturas y presupuestos para un autónomo. La pantalla de inicio y la vista previa de una factura",
     tags: ["C#", ".NET", "Avalonia", "SQLite", "Kotlin"]
   },
   {
     title: "OBD CarScan",
     description: "App de diagnóstico para mi coche, un BMW 320d E90, que iré ampliando a los de familiares y amigos: explica las averías en español, muestra los datos del motor en vivo y lleva el mantenimiento.",
     repo: "https://github.com/robertcanoe/obd-carscan",
-    image: "/assets/images/projects/img_project5.webp",
+    image: "/assets/images/projects/img_obd-carscan-light.webp",
+    imageDark: "/assets/images/projects/img_obd-carscan-dark.webp",
+    alt: "OBD CarScan: el diagnóstico de mi coche, y el de los míos. La pantalla de inicio, con las averías, el estado del coche y sus centralitas",
     tags: ["C#", ".NET", "React", "TypeScript"]
   },
   {
-    title: "Museo Etnológico Web",
+    title: "Museo Etnológico",
     description: "Sitio web oficial del Museo Etnológico de Almodóvar del Río, en producción con dominio propio: responsive, con galería de la colección, reseñas de visitantes e información de visita y contacto.",
     repo: "https://github.com/robertcanoe/museo-etnologico-web",
-    image: "/assets/images/projects/img_project3.webp",
+    image: "/assets/images/projects/img_museo-etnologico-light.webp",
+    imageDark: "/assets/images/projects/img_museo-etnologico-dark.webp",
+    alt: "Museo Etnológico: la historia viva de Almodóvar del Río. La web en un ordenador y en un móvil",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     web: "https://museoetnologico.es"
   },
   {
-    title: "Escape de la Terminal",
-    description: "Juego educativo tipo escape room para aprender comandos de Linux de forma inmersiva, directamente desde la línea de comandos.",
+    title: "Escape Terminal",
+    description: "Juego de escape room en el navegador para aprender Linux: ocho misiones que se resuelven escribiendo comandos de verdad en una terminal, antes de que se acabe el tiempo.",
     repo: "https://github.com/robertcanoe/escape-terminal",
-    image: "/assets/images/projects/img_project2.webp",
+    image: "/assets/images/projects/img_escape-terminal-light.webp",
+    imageDark: "/assets/images/projects/img_escape-terminal-dark.webp",
+    alt: "Escape Terminal: aprende Linux jugando, con comandos de verdad. Una misión en marcha y otra completada",
     tags: ["HTML", "CSS", "JavaScript"],
     web: "https://robertcanoe.github.io/escape-terminal/",
     webLabel: "Jugar"
-  },
-  {
-    title: "BrewScada",
-    description: "Aplicación SCADA para la gestión automatizada de la producción de cerveza en una planta cervecera. Monitorización y control de procesos en tiempo real.",
-    repo: "https://github.com/robertcanoe/BrewScada",
-    image: "/assets/images/projects/img_project1.webp",
-    tags: ["C#", ".NET", "MongoDB", "WinForms"]
   },
 ]
 
@@ -67,15 +81,23 @@ const projects = PROJECTS.map((project) => {
 {/* El primero, destacado a todo el ancho */}
 <div>
   {
-    projects.slice(0, 1).map(({ image, title, description, tags, href, web, webLabel, repo }) => (
+    projects.slice(0, 1).map(({ image, imageDark, alt, title, description, tags, href, web, webLabel, repo }) => (
       <FadeIn y={50} duration={0.6}>
         <HoverScale>
           <article class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900 md:grid md:grid-cols-2">
             <a href={href} target="_blank" rel="noopener" class="flex aspect-video min-h-0 shrink-0 items-center justify-center bg-gray-100 p-4 focus-visible:outline-offset-[-6px] dark:bg-gray-800/60 md:aspect-auto md:p-6">
               <img
-                class="max-h-full max-w-full rounded-md shadow-sm ring-1 ring-gray-900/10 transition-transform duration-300 motion-safe:hover:scale-105 dark:ring-white/10"
+                class="dark:hidden max-h-full max-w-full rounded-md shadow-sm ring-1 ring-gray-900/10 transition-transform duration-300 motion-safe:hover:scale-105 dark:ring-white/10"
                 src={image}
-                alt={`Captura de pantalla del proyecto ${title}`}
+                alt={alt}
+                loading="lazy"
+                decoding="async"
+                fetchpriority="low"
+              />
+              <img
+                class="hidden dark:block max-h-full max-w-full rounded-md shadow-sm ring-1 ring-gray-900/10 transition-transform duration-300 motion-safe:hover:scale-105 dark:ring-white/10"
+                src={imageDark}
+                alt={alt}
                 loading="lazy"
                 decoding="async"
                 fetchpriority="low"
@@ -130,15 +152,23 @@ const projects = PROJECTS.map((project) => {
 {/* El resto, en rejilla de 2 columnas */}
 <div class="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
   {
-    projects.slice(1).map(({ image, title, description, tags, href, web, webLabel, repo }, index) => (
+    projects.slice(1).map(({ image, imageDark, alt, title, description, tags, href, web, webLabel, repo }, index) => (
       <FadeIn y={50} duration={0.6} delay={(index % 2) * 0.1} class="h-full">
         <HoverScale class="h-full">
           <article class="flex h-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
             <a href={href} target="_blank" rel="noopener" class="flex aspect-video min-h-0 shrink-0 items-center justify-center bg-gray-100 p-4 focus-visible:outline-offset-[-6px] dark:bg-gray-800/60">
               <img
-                class="max-h-full max-w-full rounded-md shadow-sm ring-1 ring-gray-900/10 transition-transform duration-300 motion-safe:hover:scale-105 dark:ring-white/10"
+                class="dark:hidden max-h-full max-w-full rounded-md shadow-sm ring-1 ring-gray-900/10 transition-transform duration-300 motion-safe:hover:scale-105 dark:ring-white/10"
                 src={image}
-                alt={`Captura de pantalla del proyecto ${title}`}
+                alt={alt}
+                loading="lazy"
+                decoding="async"
+                fetchpriority="low"
+              />
+              <img
+                class="hidden dark:block max-h-full max-w-full rounded-md shadow-sm ring-1 ring-gray-900/10 transition-transform duration-300 motion-safe:hover:scale-105 dark:ring-white/10"
+                src={imageDark}
+                alt={alt}
                 loading="lazy"
                 decoding="async"
                 fetchpriority="low"
