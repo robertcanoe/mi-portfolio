@@ -27,7 +27,7 @@ flowchart LR
 
 ```text
 src/
-├── components/         Una por sección, además del menú, el pie y el botón de tema
+├── components/         Una por sección, además del menú, el pie, el botón de tema y la tarjeta de proyecto
 │   ├── animations/     Entrada, realce y máquina de escribir: solo marcado y estilos
 │   └── icons/          Sol y luna
 ├── layouts/            La cabecera del documento, los metadatos y los estilos globales

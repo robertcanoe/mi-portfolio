@@ -15,7 +15,7 @@ Mi web personal: quién soy, mi experiencia, mis proyectos y con qué trabajo, e
 ![TypeScript](https://img.shields.io/badge/TypeScript-estricto-3178C6)
 ![Sitio estático](https://img.shields.io/badge/servidor-ninguno-38B28A)
 
-Versión actual: **2.2.0** · [Ver la web](https://robertcanoe.dev) · [Novedades](CHANGELOG.md) · [Documentación](docs/README.md)
+Versión actual: **2.3.0** · [Ver la web](https://robertcanoe.dev) · [Novedades](CHANGELOG.md) · [Documentación](docs/README.md)
 
 ## Qué hay en la web
 

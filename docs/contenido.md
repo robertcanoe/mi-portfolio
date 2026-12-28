@@ -53,7 +53,7 @@ Al principio de `EXPERIENCE`:
 ## Añadir un proyecto
 
 1. Guarda su portada en `public/assets/images/projects`, una en claro y otra en oscuro, en WebP y con proporción 16:9. Si es la del repositorio del proyecto, que lleva las esquinas transparentes, recórtala por dentro: de 1600 × 900 a 1568 × 882.
-2. Añádelo a `PROJECTS`. El primero de la lista sale a todo el ancho, y con un número impar de proyectos no queda ningún hueco:
+2. Añádelo a `PROJECTS`. El primero de la lista sale a todo el ancho y, si el número de proyectos es par, el último también, para que no quede ningún hueco:
 
    ```ts
    {
