@@ -6,6 +6,13 @@ const currentYear = new Date().getFullYear()
   <div
     class="mx-auto w-full border-t border-gray-200 py-8 text-base text-gray-600 dark:border-gray-800 dark:text-gray-400 sm:text-sm lg:w-[840px]"
   >
-    <p>© {currentYear} Roberto Cano Estévez. Todos los derechos reservados.</p>
+    <p>© <span id="footer-year">{currentYear}</span> Roberto Cano Estévez. Todos los derechos reservados.</p>
   </div>
 </footer>
+
+<script>
+  const yearEl = document.getElementById('footer-year')
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear())
+  }
+</script>
